@@ -1,0 +1,348 @@
+
+.skiez-chat-toggle {
+  position: fixed;
+  right: 25px;
+  bottom: 105px;
+  z-index: 2147483000;
+  width: 60px;
+  height: 60px;
+  border: none;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #0d9488, #0f766e);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 8px 25px rgba(13, 148, 136, 0.35);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.skiez-chat-toggle:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(13, 148, 136, 0.45);
+}
+
+.skiez-chat-toggle-open {
+  background: #1e293b;
+}
+
+.skiez-chat-window {
+  position: fixed;
+  right: 25px;
+  bottom: 180px;
+  z-index: 2147483000;
+  width: 370px;
+  max-width: calc(100vw - 30px);
+  height: 540px;
+  max-height: calc(100vh - 210px);
+  min-height: 400px;
+  background: #ffffff;
+  border-radius: 18px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 15px 55px rgba(15, 23, 42, 0.2);
+  border: 1px solid #e2e8f0;
+  animation: skiez-chat-appear 0.25s ease;
+}
+
+@keyframes skiez-chat-appear {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.skiez-chat-header {
+  min-height: 76px;
+  padding: 14px 17px;
+  background: linear-gradient(120deg, #0f766e, #0d9488);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.skiez-chat-brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.skiez-chat-avatar {
+  width: 43px;
+  height: 43px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.18);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.skiez-chat-brand h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.skiez-chat-brand span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+  font-size: 11px;
+  color: #d1fae5;
+}
+
+.skiez-online-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #86efac;
+}
+
+.skiez-chat-close {
+  width: 35px;
+  height: 35px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.skiez-chat-close:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.skiez-chat-messages {
+  flex: 1;
+  padding: 18px 14px;
+  overflow-y: auto;
+  background: #f8fafc;
+}
+
+.skiez-chat-date {
+  width: fit-content;
+  margin: 0 auto 18px;
+  padding: 5px 10px;
+  border-radius: 20px;
+  background: #e2e8f0;
+  color: #64748b;
+  font-size: 10px;
+}
+
+.skiez-message-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 7px;
+  margin-bottom: 14px;
+}
+
+.skiez-user-row {
+  justify-content: flex-end;
+}
+
+.skiez-bot-row {
+  justify-content: flex-start;
+}
+
+.skiez-message-avatar {
+  width: 27px;
+  height: 27px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #ccfbf1;
+  color: #0f766e;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.skiez-message {
+  max-width: 82%;
+  padding: 11px 13px;
+  border-radius: 13px;
+  font-size: 12px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.skiez-bot-message {
+  color: #334155;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-bottom-left-radius: 4px;
+}
+
+.skiez-user-message {
+  color: #ffffff;
+  background: #0f766e;
+  border-bottom-right-radius: 4px;
+}
+
+.skiez-typing {
+  color: #64748b;
+  font-size: 11px;
+  padding: 5px 35px;
+}
+
+.skiez-chat-options {
+  padding: 12px 15px;
+  background: #ffffff;
+  border-top: 1px solid #e2e8f0;
+}
+
+.skiez-chat-options p {
+  margin: 0 0 9px;
+  color: #64748b;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.skiez-option-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  max-height: 115px;
+  overflow-y: auto;
+}
+
+.skiez-option-button {
+  padding: 8px 10px;
+  border: 1px solid #99f6e4;
+  border-radius: 8px;
+  background: #f0fdfa;
+  color: #0f766e;
+  font-size: 11px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.skiez-option-button:hover {
+  background: #ccfbf1;
+  border-color: #0d9488;
+}
+
+.skiez-chat-footer {
+  min-height: 36px;
+  padding: 7px 13px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #ffffff;
+  border-top: 1px solid #f1f5f9;
+}
+
+.skiez-chat-footer span {
+  color: #94a3b8;
+  font-size: 9px;
+}
+
+.skiez-restart-button {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  border: none;
+  background: transparent;
+  color: #64748b;
+  font-size: 10px;
+  cursor: pointer;
+}
+
+.skiez-restart-button:hover {
+  color: #0f766e;
+}
+
+@media (max-width: 480px) {
+  .skiez-chat-toggle {
+    right: 17px;
+    bottom: 100px;
+    width: 55px;
+    height: 55px;
+  }
+
+  .skiez-chat-window {
+    right: 10px;
+    bottom: 165px;
+    width: calc(100vw - 20px);
+    max-width: none;
+    height: min(540px, calc(100dvh - 185px));
+    max-height: none;
+    min-height: 350px;
+  }
+}
+/* Customer Lead Collection Form */
+
+.skiez-lead-form {
+  padding: 12px 15px;
+  background: #ffffff;
+  border-top: 1px solid #e2e8f0;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.skiez-lead-form h4 {
+  margin: 0 0 3px;
+  color: #0f172a;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.skiez-lead-form input,
+.skiez-lead-form textarea {
+  width: 100%;
+  padding: 9px 11px;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  outline: none;
+  color: #334155;
+  background: #ffffff;
+  font-family: inherit;
+  font-size: 11px;
+  box-sizing: border-box;
+}
+
+.skiez-lead-form input:focus,
+.skiez-lead-form textarea:focus {
+  border-color: #0d9488;
+  box-shadow: 0 0 0 2px rgba(13, 148, 136, 0.1);
+}
+
+.skiez-lead-form textarea {
+  resize: vertical;
+}
+
+.skiez-lead-submit {
+  width: 100%;
+  padding: 10px;
+  border: none;
+  border-radius: 7px;
+  background: #0f766e;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.skiez-lead-submit:hover {
+  background: #0d9488;
+}

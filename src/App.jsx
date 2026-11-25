@@ -7,6 +7,7 @@ import CanvasCursor from "./components/Cursor";
 import ScrollTop from "@/components/ui/ScrollTop";
 import { AuthProvider } from "./admin/AuthContext";
 import ProtectedRoute from "./admin/ProtectedRoute";
+import Chatbot from "./components/Chatbot/Chatbot";
 
 // ✅ Import Toaster
 import { Toaster } from "react-hot-toast";
@@ -39,6 +40,7 @@ const AdminBlogEditor = React.lazy(() => import("./admin/BlogEditor"));
 const AdminSocial = React.lazy(() => import("./admin/SocialManager"));
 const AdminApplications = React.lazy(() => import("./admin/ApplicationsList"));
 const AdminContact = React.lazy(() => import("./admin/ContactMessages"));
+const AdminChatbotLeads = React.lazy(() => import("./admin/ChatbotLeads"));
 
 // Minimal loading indicator to avoid layout jumps
 const PageLoader = () => (
@@ -55,6 +57,7 @@ function PublicSite() {
       <Header />
       <Outlet />
       <Footer />
+      <Chatbot /> 
     </>
   );
 }
@@ -114,6 +117,7 @@ const App = () => {
                 <Route path="social" element={<AdminSocial />} />
                 <Route path="applications" element={<AdminApplications />} />
                 <Route path="contact" element={<AdminContact />} />
+                <Route path="chatbot-leads" element={<AdminChatbotLeads />} />
               </Route>
             </Routes>
           </Suspense>

@@ -11,6 +11,7 @@ import {
   Menu,
   X,
   ExternalLink,
+  MessageCircle,
 } from "lucide-react";
 import { useAuth } from "./AuthContext";
 
@@ -21,6 +22,7 @@ const NAV = [
   { to: "/admin/social", label: "Social Posters", icon: ImageIcon },
   { to: "/admin/applications", label: "Applications", icon: FileText },
   { to: "/admin/contact", label: "Contact Messages", icon: Mail },
+  { to: "/admin/chatbot-leads", label: "Chatbot Leads", icon: MessageCircle },
 ];
 
 export default function AdminLayout() {
