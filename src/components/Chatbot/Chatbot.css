@@ -1,4 +1,4 @@
-
+/* ============ Toggle button ============ */
 .skiez-chat-toggle {
   position: fixed;
   right: 25px;
@@ -27,6 +27,8 @@
   background: #1e293b;
 }
 
+/* ============ Chat window ============
+   Height is calculated from the screen, so it never goes off the page. */
 .skiez-chat-window {
   position: fixed;
   right: 25px;
@@ -34,9 +36,9 @@
   z-index: 2147483000;
   width: 370px;
   max-width: calc(100vw - 30px);
-  height: 540px;
-  max-height: calc(100vh - 210px);
-  min-height: 400px;
+  height: min(600px, calc(100vh - 200px));
+  height: min(600px, calc(100dvh - 200px));
+  min-height: 0;
   background: #ffffff;
   border-radius: 18px;
   overflow: hidden;
@@ -52,14 +54,15 @@
     opacity: 0;
     transform: translateY(12px);
   }
-
   to {
     opacity: 1;
     transform: translateY(0);
   }
 }
 
+/* ============ Header ============ */
 .skiez-chat-header {
+  flex: 0 0 auto;
   min-height: 76px;
   padding: 14px 17px;
   background: linear-gradient(120deg, #0f766e, #0d9488);
@@ -124,11 +127,29 @@
   background: rgba(255, 255, 255, 0.25);
 }
 
+/* ============ Scroll area (messages + options + lead form) ============
+   This is the ONLY area that scrolls. */
 .skiez-chat-messages {
-  flex: 1;
-  padding: 18px 14px;
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 18px 14px 20px;
+  overflow-x: hidden;
   overflow-y: auto;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+  -webkit-overflow-scrolling: touch;
   background: #f8fafc;
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 transparent;
+}
+
+.skiez-chat-messages::-webkit-scrollbar {
+  width: 6px;
+}
+
+.skiez-chat-messages::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 6px;
 }
 
 .skiez-chat-date {
@@ -175,6 +196,7 @@
   font-size: 12px;
   line-height: 1.6;
   overflow-wrap: anywhere;
+  white-space: pre-line;
 }
 
 .skiez-bot-message {
@@ -190,16 +212,50 @@
   border-bottom-right-radius: 4px;
 }
 
-.skiez-typing {
-  color: #64748b;
-  font-size: 11px;
-  padding: 5px 35px;
+/* Redirect buttons inside bot messages */
+.skiez-message-links {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+  margin-top: 10px;
+  white-space: normal;
 }
 
+.skiez-link-button {
+  padding: 8px 11px;
+  border: none;
+  border-radius: 8px;
+  background: #0f766e;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.3;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.skiez-link-button:hover {
+  background: #0d9488;
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+/* ============ Options (question buttons) ============
+   Normal content inside the scroll area. No height limit,
+   so no button can ever be hidden. */
 .skiez-chat-options {
-  padding: 12px 15px;
+  margin-top: 6px;
+  padding: 12px;
   background: #ffffff;
-  border-top: 1px solid #e2e8f0;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
 }
 
 .skiez-chat-options p {
@@ -213,8 +269,6 @@
   display: flex;
   flex-wrap: wrap;
   gap: 7px;
-  max-height: 115px;
-  overflow-y: auto;
 }
 
 .skiez-option-button {
@@ -223,13 +277,15 @@
   border-radius: 8px;
   background: #f0fdfa;
   color: #0f766e;
+  font-family: inherit;
   font-size: 11px;
   font-weight: 600;
+  text-align: left;
   display: inline-flex;
   align-items: center;
   gap: 7px;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: background 0.2s ease, border-color 0.2s ease;
 }
 
 .skiez-option-button:hover {
@@ -237,60 +293,13 @@
   border-color: #0d9488;
 }
 
-.skiez-chat-footer {
-  min-height: 36px;
-  padding: 7px 13px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  background: #ffffff;
-  border-top: 1px solid #f1f5f9;
-}
-
-.skiez-chat-footer span {
-  color: #94a3b8;
-  font-size: 9px;
-}
-
-.skiez-restart-button {
-  display: flex;
-  align-items: center;
-  gap: 3px;
-  border: none;
-  background: transparent;
-  color: #64748b;
-  font-size: 10px;
-  cursor: pointer;
-}
-
-.skiez-restart-button:hover {
-  color: #0f766e;
-}
-
-@media (max-width: 480px) {
-  .skiez-chat-toggle {
-    right: 17px;
-    bottom: 100px;
-    width: 55px;
-    height: 55px;
-  }
-
-  .skiez-chat-window {
-    right: 10px;
-    bottom: 165px;
-    width: calc(100vw - 20px);
-    max-width: none;
-    height: min(540px, calc(100dvh - 185px));
-    max-height: none;
-    min-height: 350px;
-  }
-}
-/* Customer Lead Collection Form */
-
+/* ============ Lead form (inside the scroll area) ============ */
 .skiez-lead-form {
-  padding: 12px 15px;
+  margin-top: 6px;
+  padding: 12px 14px;
   background: #ffffff;
-  border-top: 1px solid #e2e8f0;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
   display: flex;
   flex-direction: column;
   gap: 9px;
@@ -301,6 +310,24 @@
   color: #0f172a;
   font-size: 13px;
   font-weight: 700;
+}
+
+.skiez-lead-back {
+  align-self: flex-start;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #64748b;
+  font-family: inherit;
+  font-size: 11px;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  cursor: pointer;
+}
+
+.skiez-lead-back:hover {
+  color: #0f766e;
 }
 
 .skiez-lead-form input,
@@ -324,7 +351,7 @@
 }
 
 .skiez-lead-form textarea {
-  resize: vertical;
+  resize: none;
 }
 
 .skiez-lead-submit {
@@ -334,6 +361,7 @@
   border-radius: 7px;
   background: #0f766e;
   color: #ffffff;
+  font-family: inherit;
   font-size: 12px;
   font-weight: 600;
   display: flex;
@@ -345,4 +373,88 @@
 
 .skiez-lead-submit:hover {
   background: #0d9488;
+}
+
+.skiez-lead-submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ============ Footer (always visible, never overlaps) ============ */
+.skiez-chat-footer {
+  flex: 0 0 auto;
+  min-height: 36px;
+  padding: 7px 13px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #ffffff;
+  border-top: 1px solid #e2e8f0;
+}
+
+.skiez-chat-footer span {
+  color: #94a3b8;
+  font-size: 9px;
+}
+
+.skiez-restart-button {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  border: none;
+  background: transparent;
+  color: #64748b;
+  font-family: inherit;
+  font-size: 10px;
+  cursor: pointer;
+}
+
+.skiez-restart-button:hover {
+  color: #0f766e;
+}
+
+/* ============ Mobile (narrow screens) ============ */
+@media (max-width: 480px) {
+  .skiez-chat-toggle {
+    right: 17px;
+    bottom: 100px;
+    width: 55px;
+    height: 55px;
+  }
+
+  .skiez-chat-window {
+    right: 10px;
+    bottom: 165px;
+    width: calc(100vw - 20px);
+    max-width: none;
+    height: calc(100vh - 185px);
+    height: calc(100dvh - 185px);
+  }
+}
+
+/* ============ Short screens (small or zoomed browser windows) ============
+   The chat takes almost the full height so the header is never cut off.
+   The round button hides while the chat is open; use the X in the header.
+   Keep this block LAST. */
+@media (max-height: 600px) {
+  .skiez-chat-window {
+    right: 10px;
+    bottom: 10px;
+    height: calc(100vh - 20px);
+    height: calc(100dvh - 20px);
+  }
+
+  .skiez-chat-toggle-open {
+    display: none;
+  }
+
+  .skiez-chat-header {
+    min-height: 56px;
+    padding: 8px 14px;
+  }
+
+  .skiez-chat-avatar {
+    width: 36px;
+    height: 36px;
+  }
 }
