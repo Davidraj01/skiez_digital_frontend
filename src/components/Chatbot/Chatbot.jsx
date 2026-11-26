@@ -634,13 +634,26 @@ const Chatbot = () => {
     };
   }, [isOpen]);
 
-  /* After every change, scroll down to the newest message and options */
+  /* Bring the latest bot reply into view after an option is selected.
+     Keeping the reply near the top leaves its full text visible above the
+     updated option list, even when that list is long on mobile. */
   useEffect(() => {
     if (!isOpen) return undefined;
 
     const id = requestAnimationFrame(() => {
       const el = messagesRef.current;
-      if (el) el.scrollTo({ top: el.scrollHeight, behavior: "smooth" });
+      if (!el) return;
+
+      const replies = el.querySelectorAll(".skiez-bot-row");
+      const latestReply = replies[replies.length - 1];
+      if (!latestReply) return;
+
+      const containerTop = el.getBoundingClientRect().top;
+      const replyTop = latestReply.getBoundingClientRect().top;
+      el.scrollTo({
+        top: el.scrollTop + replyTop - containerTop - 10,
+        behavior: "smooth",
+      });
     });
 
     return () => cancelAnimationFrame(id);
