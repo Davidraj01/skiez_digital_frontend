@@ -1,4 +1,4 @@
-/* ============ Toggle button ============ */
+/* ============ Toggle button (Website Teal) ============ */
 .skiez-chat-toggle {
   position: fixed;
   right: 25px;
@@ -24,11 +24,10 @@
 }
 
 .skiez-chat-toggle-open {
-  background: #1e293b;
+  background: #0c4a6e;
 }
 
-/* ============ Chat window ============
-   Height is calculated from the screen, so it never goes off the page. */
+/* ============ Chat window ============ */
 .skiez-chat-window {
   position: fixed;
   right: 25px;
@@ -44,8 +43,8 @@
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  box-shadow: 0 15px 55px rgba(15, 23, 42, 0.2);
-  border: 1px solid #e2e8f0;
+  box-shadow: 0 15px 55px rgba(12, 74, 110, 0.2);
+  border: 1px solid #e0f2fe;
   animation: skiez-chat-appear 0.25s ease;
 }
 
@@ -60,12 +59,12 @@
   }
 }
 
-/* ============ Header ============ */
+/* ============ Header (Deep Navy & Sky Blue) ============ */
 .skiez-chat-header {
   flex: 0 0 auto;
   min-height: 76px;
   padding: 14px 17px;
-  background: linear-gradient(120deg, #0f766e, #0d9488);
+  background: linear-gradient(120deg, #0369a1, #0284c7);
   color: #ffffff;
   display: flex;
   align-items: center;
@@ -82,10 +81,13 @@
   width: 43px;
   height: 43px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.18);
+  background: #ffffff;
   display: flex;
   align-items: center;
   justify-content: center;
+  overflow: hidden;
+  padding: 4px;
+  box-sizing: border-box;
 }
 
 .skiez-chat-brand h3 {
@@ -100,7 +102,7 @@
   gap: 6px;
   margin-top: 4px;
   font-size: 11px;
-  color: #d1fae5;
+  color: #e0f2fe;
 }
 
 .skiez-online-dot {
@@ -115,7 +117,7 @@
   height: 35px;
   border: none;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.16);
   color: #ffffff;
   display: flex;
   align-items: center;
@@ -124,11 +126,10 @@
 }
 
 .skiez-chat-close:hover {
-  background: rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.28);
 }
 
-/* ============ Scroll area (messages + options + lead form) ============
-   This is the ONLY area that scrolls. */
+/* ============ Scroll area (Deep Navy & Sky Blue) ============ */
 .skiez-chat-messages {
   flex: 1 1 auto;
   min-height: 0;
@@ -138,9 +139,9 @@
   overscroll-behavior: contain;
   touch-action: pan-y;
   -webkit-overflow-scrolling: touch;
-  background: #f8fafc;
+  background: #f0f9ff;
   scrollbar-width: thin;
-  scrollbar-color: #cbd5e1 transparent;
+  scrollbar-color: #bae6fd transparent;
 }
 
 .skiez-chat-messages::-webkit-scrollbar {
@@ -148,7 +149,7 @@
 }
 
 .skiez-chat-messages::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
+  background: #bae6fd;
   border-radius: 6px;
 }
 
@@ -157,9 +158,10 @@
   margin: 0 auto 18px;
   padding: 5px 10px;
   border-radius: 20px;
-  background: #e2e8f0;
-  color: #64748b;
+  background: #e0f2fe;
+  color: #0369a1;
   font-size: 10px;
+  font-weight: 600;
 }
 
 .skiez-message-row {
@@ -182,11 +184,22 @@
   height: 27px;
   flex-shrink: 0;
   border-radius: 50%;
-  background: #ccfbf1;
-  color: #0f766e;
+  background: #ffffff;
+  border: 1px solid #bae6fd;
+  color: #0369a1;
   display: flex;
   align-items: center;
   justify-content: center;
+  overflow: hidden;
+  padding: 2px;
+  box-sizing: border-box;
+}
+
+.skiez-logo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
 }
 
 .skiez-message {
@@ -200,15 +213,15 @@
 }
 
 .skiez-bot-message {
-  color: #334155;
+  color: #1e293b;
   background: #ffffff;
-  border: 1px solid #e2e8f0;
+  border: 1px solid #bae6fd;
   border-bottom-left-radius: 4px;
 }
 
 .skiez-user-message {
   color: #ffffff;
-  background: #0f766e;
+  background: linear-gradient(135deg, #0369a1, #0284c7);
   border-bottom-right-radius: 4px;
 }
 
@@ -226,7 +239,7 @@
   padding: 8px 11px;
   border: none;
   border-radius: 8px;
-  background: #0f766e;
+  background: #0369a1;
   color: #ffffff;
   font-family: inherit;
   font-size: 11px;
@@ -242,25 +255,23 @@
 }
 
 .skiez-link-button:hover {
-  background: #0d9488;
+  background: #0284c7;
   color: #ffffff;
   transform: translateY(-1px);
 }
 
-/* ============ Options (question buttons) ============
-   Normal content inside the scroll area. No height limit,
-   so no button can ever be hidden. */
+/* ============ Options (Deep Navy & Sky Blue) ============ */
 .skiez-chat-options {
   margin-top: 6px;
   padding: 12px;
   background: #ffffff;
-  border: 1px solid #e2e8f0;
+  border: 1px solid #bae6fd;
   border-radius: 12px;
 }
 
 .skiez-chat-options p {
   margin: 0 0 9px;
-  color: #64748b;
+  color: #0369a1;
   font-size: 11px;
   font-weight: 600;
 }
@@ -273,10 +284,10 @@
 
 .skiez-option-button {
   padding: 8px 10px;
-  border: 1px solid #99f6e4;
+  border: 1px solid #7dd3fc;
   border-radius: 8px;
-  background: #f0fdfa;
-  color: #0f766e;
+  background: #f0f9ff;
+  color: #0369a1;
   font-family: inherit;
   font-size: 11px;
   font-weight: 600;
@@ -289,16 +300,16 @@
 }
 
 .skiez-option-button:hover {
-  background: #ccfbf1;
-  border-color: #0d9488;
+  background: #e0f2fe;
+  border-color: #0284c7;
 }
 
-/* ============ Lead form (inside the scroll area) ============ */
+/* ============ Lead form ============ */
 .skiez-lead-form {
   margin-top: 6px;
   padding: 12px 14px;
   background: #ffffff;
-  border: 1px solid #e2e8f0;
+  border: 1px solid #bae6fd;
   border-radius: 12px;
   display: flex;
   flex-direction: column;
@@ -307,7 +318,7 @@
 
 .skiez-lead-form h4 {
   margin: 0 0 3px;
-  color: #0f172a;
+  color: #0c4a6e;
   font-size: 13px;
   font-weight: 700;
 }
@@ -327,14 +338,14 @@
 }
 
 .skiez-lead-back:hover {
-  color: #0f766e;
+  color: #0369a1;
 }
 
 .skiez-lead-form input,
 .skiez-lead-form textarea {
   width: 100%;
   padding: 9px 11px;
-  border: 1px solid #cbd5e1;
+  border: 1px solid #bae6fd;
   border-radius: 7px;
   outline: none;
   color: #334155;
@@ -346,8 +357,8 @@
 
 .skiez-lead-form input:focus,
 .skiez-lead-form textarea:focus {
-  border-color: #0d9488;
-  box-shadow: 0 0 0 2px rgba(13, 148, 136, 0.1);
+  border-color: #0284c7;
+  box-shadow: 0 0 0 2px rgba(2, 132, 199, 0.14);
 }
 
 .skiez-lead-form textarea {
@@ -359,7 +370,7 @@
   padding: 10px;
   border: none;
   border-radius: 7px;
-  background: #0f766e;
+  background: #0369a1;
   color: #ffffff;
   font-family: inherit;
   font-size: 12px;
@@ -372,7 +383,7 @@
 }
 
 .skiez-lead-submit:hover {
-  background: #0d9488;
+  background: #0284c7;
 }
 
 .skiez-lead-submit:disabled {
@@ -380,7 +391,7 @@
   cursor: not-allowed;
 }
 
-/* ============ Footer (always visible, never overlaps) ============ */
+/* ============ Footer ============ */
 .skiez-chat-footer {
   flex: 0 0 auto;
   min-height: 36px;
@@ -389,7 +400,7 @@
   align-items: center;
   justify-content: space-between;
   background: #ffffff;
-  border-top: 1px solid #e2e8f0;
+  border-top: 1px solid #e0f2fe;
 }
 
 .skiez-chat-footer span {
@@ -410,10 +421,10 @@
 }
 
 .skiez-restart-button:hover {
-  color: #0f766e;
+  color: #0369a1;
 }
 
-/* ============ Mobile (narrow screens) ============ */
+/* ============ Mobile ============ */
 @media (max-width: 480px) {
   .skiez-chat-toggle {
     right: 17px;
@@ -432,10 +443,7 @@
   }
 }
 
-/* ============ Short screens (small or zoomed browser windows) ============
-   The chat takes almost the full height so the header is never cut off.
-   The round button hides while the chat is open; use the X in the header.
-   Keep this block LAST. */
+/* ============ Short screens ============ */
 @media (max-height: 600px) {
   .skiez-chat-window {
     right: 10px;

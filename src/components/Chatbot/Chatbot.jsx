@@ -1,10 +1,11 @@
 import React, { useEffect, useRef, useState } from "react";
+import companyLogo from "../../assets/Skiez digital.jpeg";
+import botAvatar from "../../assets/Skiez technology.webp";
 import { useInRouterContext, useNavigate } from "react-router-dom";
 import {
   MessageCircle,
   X,
   Send,
-  Bot,
   ChevronLeft,
   ArrowUpRight,
 } from "lucide-react";
@@ -797,7 +798,11 @@ const Chatbot = () => {
           <div className="skiez-chat-header">
             <div className="skiez-chat-brand">
               <div className="skiez-chat-avatar">
-                <Bot size={23} />
+                <img
+                  src="/skiez-logo.png"
+                  alt="Skiez Digital"
+                  className="skiez-logo-img"
+                />
               </div>
 
               <div>
@@ -838,7 +843,11 @@ const Chatbot = () => {
               >
                 {message.sender === "bot" && (
                   <div className="skiez-message-avatar">
-                    <Bot size={16} />
+                    <img
+                      src={botAvatar}
+                      alt="Skiez Bot"
+                      className="skiez-logo-img"
+                    />
                   </div>
                 )}
 
