@@ -8,6 +8,8 @@ import { api, assetUrl } from "@/lib/api";
 export default function SocialMediaMarketing() {
   const [preview, setPreview] = useState(null);
   const [gallery, setGallery] = useState([]);
+  // Posts whose image fails to load are hidden instead of showing a broken card
+  const [broken, setBroken] = useState(() => new Set());
 
   useEffect(() => {
     api
@@ -180,7 +182,7 @@ export default function SocialMediaMarketing() {
         </motion.h2>
 
         <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
-          {gallery.map((post, i) => (
+          {gallery.filter((post) => !broken.has(post._id)).map((post, i) => (
             <motion.div
               key={post._id}
               initial={{ opacity: 0, scale: 0.98 }}
@@ -194,6 +196,7 @@ export default function SocialMediaMarketing() {
                 alt={post.caption || "Social media creative"}
                 className="w-full h-56 object-cover cursor-pointer"
                 onClick={() => setPreview(assetUrl(post.image))}
+                onError={() => setBroken((prev) => new Set(prev).add(post._id))}
               />
             </motion.div>
           ))}
