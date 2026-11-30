@@ -1,5 +1,4 @@
 import React, { useEffect, useRef, useState } from "react";
-import companyLogo from "../../assets/Skiez digital.jpeg";
 import botAvatar from "../../assets/Skiez technology.webp";
 import { useInRouterContext, useNavigate } from "react-router-dom";
 import {
