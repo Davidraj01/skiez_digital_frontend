@@ -4,6 +4,11 @@ export default {
   content: ["./index.html", "./src/**/*.{js,ts,jsx,tsx}"],
   theme: {
     extend: {
+      fontFamily: {
+        sans: ['"Roboto"', "ui-sans-serif", "system-ui", "sans-serif"],
+        heading: ['"Roboto"', "ui-sans-serif", "system-ui", "sans-serif"],
+        mono: ["ui-monospace", "SFMono-Regular", "Menlo", "monospace"],
+      },
       boxShadow: {
         "teal-side": "4px 4px 0px rgba(20, 184, 166, 0.45)", // Right + Bottom teal shadow
       },

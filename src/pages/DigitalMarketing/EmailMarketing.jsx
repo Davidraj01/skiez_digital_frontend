@@ -3,49 +3,61 @@ import React from "react";
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { SiMailchimp, SiSendgrid, SiHubspot } from "react-icons/si";
+import {
+  CalendarClock,
+  Workflow,
+  PenTool,
+  ShieldCheck,
+  TrendingUp,
+  BarChart3,
+  Sparkles,
+  PlugZap,
+} from "lucide-react";
+import CreativeFeatureGrid from "@/components/ui/CreativeFeatureGrid";
+import ToolingPartnersShowcase from "@/components/ui/ToolingPartnersShowcase";
 
 export default function EmailMarketing() {
   const services = [
     {
       title: "Strategy & Calendar",
       text: "Audience segmentation, campaign calendar and funnel mapping to drive engagement and revenue.",
-      icon: "📅",
+      icon: CalendarClock,
     },
     {
       title: "Lifecycle Automation",
       text: "Welcome flows, cart abandonment, re-engagement and win-back automations that convert.",
-      icon: "🤖",
+      icon: Workflow,
     },
     {
       title: "Creative & Copy",
       text: "High-performing subject lines, mobile-first templates and A/B testing for measurable lifts.",
-      icon: "✍️",
+      icon: PenTool,
     },
     {
       title: "Deliverability & Data",
       text: "Warm-up, DKIM/SPF configuration, inbox placement monitoring and list hygiene best practices.",
-      icon: "📈",
+      icon: ShieldCheck,
     },
   ];
 
   const benefits = [
     {
-      icon: "💰",
+      icon: TrendingUp,
       title: "Increased ROI",
       text: "Drive higher lifetime value from your customers with segmented campaigns and automation.",
     },
     {
-      icon: "📊",
+      icon: BarChart3,
       title: "Real-time Analytics",
       text: "Track open rates, click-throughs and revenue attribution with detailed dashboards.",
     },
     {
-      icon: "🧠",
+      icon: Sparkles,
       title: "Smarter Automation",
       text: "AI-based send-time optimization and predictive segmentation to enhance engagement.",
     },
     {
-      icon: "⚙️",
+      icon: PlugZap,
       title: "Seamless Integration",
       text: "Connect with your CRM, CMS and e-commerce platforms for unified marketing workflows.",
     },
@@ -66,10 +78,6 @@ export default function EmailMarketing() {
       logo: "https://www.vectorlogo.zone/logos/postmarkapp/postmarkapp-icon.svg",
     },
   ];
-
-  const svgFallback = `data:image/svg+xml;utf8,${encodeURIComponent(
-    `<svg xmlns='http://www.w3.org/2000/svg' width='120' height='40'><rect width='100%' height='100%' fill='%23F3FCFB'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-size='10' fill='%23006666'>logo</text></svg>`
-  )}`;
 
   return (
     <main className="bg-white text-gray-900">
@@ -127,32 +135,11 @@ export default function EmailMarketing() {
           What we do
         </motion.h2>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {services.map((s, idx) => (
-            <motion.article
-              key={idx}
-              initial={{ opacity: 0, y: 8 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.45, delay: idx * 0.06 }}
-              className="group p-6 bg-white rounded-2xl shadow-md border border-gray-100 hover:shadow-xl transition-all duration-300 hover:bg-teal-300/10 hover:border-teal-300"
-            >
-              <div className="text-3xl transition-transform duration-300 group-hover:scale-110 group-hover:text-teal-600">
-                {s.icon}
-              </div>
-              <h3 className="text-lg font-semibold mt-4 mb-2 text-gray-900 transition-colors duration-300 group-hover:text-teal-700">
-                {s.title}
-              </h3>
-              <p className="text-gray-600 text-sm transition-colors duration-300 group-hover:text-gray-800">
-                {s.text}
-              </p>
-            </motion.article>
-          ))}
-        </div>
+        <CreativeFeatureGrid items={services} columns={2} />
       </section>
 
       {/* BENEFITS SECTION */}
-      <section className="max-w-7xl mx-auto px-6 md:px-12 py-16 bg-gradient-to-b from-teal-300 to-white">
+      <section className="max-w-7xl mx-auto px-6 md:px-12 py-16 bg-gradient-to-b from-teal-50/80 to-white">
         <motion.h2
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -162,75 +149,15 @@ export default function EmailMarketing() {
         >
           Why Email Marketing Works
         </motion.h2>
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-          {benefits.map((b, idx) => (
-            <motion.div
-              key={idx}
-              initial={{ opacity: 0, y: 10 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: idx * 0.08 }}
-              className="p-6 bg-white rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition"
-            >
-              <div className="text-4xl mb-4">{b.icon}</div>
-              <h3 className="text-lg font-semibold mb-2">{b.title}</h3>
-              <p className="text-gray-600 text-sm leading-relaxed">{b.text}</p>
-            </motion.div>
-          ))}
-        </div>
+        <CreativeFeatureGrid items={benefits} columns={4} variant="tinted" />
       </section>
 
-      {/* TOOLS MARQUEE - Endless Loop */}
-      <section className="py-12 border-t border-gray-100 bg-white overflow-hidden relative">
-        <div className="max-w-6xl mx-auto px-6 md:px-12 text-center">
-          <h4 className="text-lg font-bold text-gray-700 uppercase tracking-wider mb-8">
-            Email & ESP Toolkit
-          </h4>
-          <div className="relative flex overflow-hidden mb-6">
-            <div
-              className="flex gap-16 animate-marquee whitespace-nowrap"
-              style={{ animationDuration: "40s" }}
-            >
-              {[...tools, ...tools, ...tools].map((t, i) => (
-                <div
-                  key={`${t.key}-${i}`}
-                  className="flex flex-col items-center justify-center transition-transform hover:scale-110 min-w-[120px]"
-                >
-                  {t.icon ? (
-                    <t.icon className="h-10 w-10" aria-hidden />
-                  ) : (
-                    <img
-                      src={t.logo}
-                      alt={t.name}
-                      className="h-10 w-auto object-contain"
-                      loading="lazy"
-                      onError={(e) => {
-                        e.currentTarget.onerror = null;
-                        e.currentTarget.src = svgFallback;
-                      }}
-                    />
-                  )}
-                  <span className="text-xs font-semibold text-gray-600 mt-2">
-                    {t.name}
-                  </span>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-        <style>{`
-          @keyframes marquee {
-            0% { transform: translateX(0); }
-            100% { transform: translateX(-33.333%); }
-          }
-          .animate-marquee {
-            display: flex;
-            width: calc(300%);
-            animation: marquee linear infinite;
-          }
-          .animate-marquee:hover { animation-play-state: paused; }
-        `}</style>
-      </section>
+      {/* TOOLS SHOWCASE */}
+      <ToolingPartnersShowcase
+        eyebrow="Email & ESP Toolkit"
+        heading="Platforms We Integrate & Scale With"
+        tools={tools}
+      />
 
       {/* PROCESS */}
       <section className="max-w-7xl mx-auto px-6 md:px-12 py-16">

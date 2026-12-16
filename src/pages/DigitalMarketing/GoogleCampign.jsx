@@ -1,6 +1,8 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
+import { Target, PenTool, TrendingUp } from "lucide-react";
+import CreativeFeatureGrid from "@/components/ui/CreativeFeatureGrid";
 
 // --- Assets (kept from your version) ---
 const heroImg =
@@ -19,17 +21,23 @@ export default function GoogleCampign() {
     {
       title: "Smart Keyword Targeting",
       text: "Laser-focused keyword research, negatives and match types to capture high intent and reduce wasted spend.",
-      icon: "🎯",
+      icon: Target,
+      ctaLabel: "Talk to an expert",
+      ctaHref: "/contact",
     },
     {
       title: "Compelling Ad Creatives",
       text: "High-converting ad copy, assets and extensions aligned to your offer to boost CTR and Quality Score.",
-      icon: "✍️",
+      icon: PenTool,
+      ctaLabel: "Talk to an expert",
+      ctaHref: "/contact",
     },
     {
       title: "Conversion Optimization",
       text: "Tracking, landing page alignment and iterative testing to lift CVR and maximize ROI.",
-      icon: "📈",
+      icon: TrendingUp,
+      ctaLabel: "Talk to an expert",
+      ctaHref: "/contact",
     },
   ];
 
@@ -285,34 +293,7 @@ export default function GoogleCampign() {
             Key Capabilities
           </motion.h2>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {features.map((f, idx) => (
-              <motion.article
-                key={idx}
-                initial={{ opacity: 0, y: 8 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.45, delay: idx * 0.06 }}
-                className="group p-6 bg-white rounded-2xl shadow-sm border border-gray-100 hover:shadow-lg hover:-translate-y-0.5 transition-all"
-              >
-                <div className="text-3xl mb-2 group-hover:scale-110 transition-transform">
-                  {f.icon}
-                </div>
-                <h3 className="text-lg font-semibold text-gray-900">
-                  {f.title}
-                </h3>
-                <p className="text-gray-600 mt-2">{f.text}</p>
-                <div className="mt-4">
-                  <Link
-                    to="/contact"
-                    className="text-teal-600 font-medium hover:underline"
-                  >
-                    Talk to an expert →
-                  </Link>
-                </div>
-              </motion.article>
-            ))}
-          </div>
+          <CreativeFeatureGrid items={features} columns={3} />
         </div>
       </section>
 

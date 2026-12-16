@@ -3,28 +3,31 @@ import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { SiSemrush, SiGoogle, SiWordpress, SiNotion } from "react-icons/si";
 import { FaQuoteLeft } from "react-icons/fa";
+import { Compass, FileSearch, Film, Megaphone } from "lucide-react";
+import CreativeFeatureGrid from "@/components/ui/CreativeFeatureGrid";
+import ToolingPartnersShowcase from "@/components/ui/ToolingPartnersShowcase";
 
 export default function ContentMarketing() {
   const services = [
     {
       title: "Content Strategy",
       text: "Topical research, content gap analysis and a 6–12 month editorial calendar aligned to business goals.",
-      icon: "🗺️",
+      icon: Compass,
     },
     {
       title: "SEO Optimization Content",
       text: "Pillar pages, cluster strategy and keyword-optimized articles built for topical authority and rankings.",
-      icon: "✍️",
+      icon: FileSearch,
     },
     {
       title: "Content Production",
       text: "Long-form articles, guides, video scripts and social snippets produced by experienced editors.",
-      icon: "🎬",
+      icon: Film,
     },
     {
       title: "Distribution & Amplification",
       text: "Email, social, syndication and PR outreach to get your content in front of audiences that convert.",
-      icon: "📣",
+      icon: Megaphone,
     },
   ];
 
@@ -78,11 +81,6 @@ export default function ContentMarketing() {
       icon: SiNotion,
     },
   ];
-
-  const svgFallback = `data:image/svg+xml;utf8,${encodeURIComponent(
-    `<svg xmlns='http://www.w3.org/2000/svg' width='120' height='40'><rect width='100%' height='100%' fill='%23F3FCFB'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-size='10' fill='%23006666'>logo</text></svg>`
-  )}`;
-
 
   return (
     <main className="bg-white text-gray-900">
@@ -140,28 +138,7 @@ export default function ContentMarketing() {
           Our Content Services
         </motion.h2>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {services.map((s, idx) => (
-            <motion.article
-              key={idx}
-              initial={{ opacity: 0, y: 8 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.45, delay: idx * 0.06 }}
-              className="group p-6 bg-white rounded-2xl shadow-md border border-gray-100 hover:shadow-xl transition-all duration-300 hover:bg-teal-300/10 hover:border-teal-300"
-            >
-              <div className="text-3xl transition-transform duration-300 group-hover:scale-110 group-hover:text-teal-600">
-                {s.icon}
-              </div>
-              <h3 className="text-lg font-semibold mt-4 mb-2 text-gray-900 transition-colors duration-300 group-hover:text-teal-700">
-                {s.title}
-              </h3>
-              <p className="text-gray-600 text-sm transition-colors duration-300 group-hover:text-gray-800">
-                {s.text}
-              </p>
-            </motion.article>
-          ))}
-        </div>
+        <CreativeFeatureGrid items={services} columns={2} />
       </section>
 
       {/* OUTCOMES */}
@@ -213,61 +190,12 @@ export default function ContentMarketing() {
         </div>
       </section>
 
-      {/* TOOLS MARQUEE */}
-      <section className="py-12 border-t border-gray-100 bg-white overflow-hidden relative">
-        <div className="max-w-6xl mx-auto px-6 md:px-12 text-center">
-          <h4 className="text-lg font-bold text-gray-700 uppercase tracking-wider mb-8">
-            Content Tools
-          </h4>
-
-          <div className="relative flex overflow-hidden mb-6">
-            <div
-              className="flex gap-10 animate-marquee whitespace-nowrap"
-              style={{ animationDuration: "36s" }}
-            >
-              {[...tools, ...tools, ...tools].map((t, i) => (
-                <div
-                  key={`${t.key}-${i}`}
-                  className="flex flex-col items-center justify-center transition-transform hover:scale-110 min-w-[120px]"
-                >
-                  {t.icon ? (
-                    <t.icon className="h-10 w-10 text-teal-600" aria-hidden />
-                  ) : (
-                    <img
-                      src={t.logo}
-                      alt={t.name}
-                      className="h-10 w-auto object-contain"
-                      loading="lazy"
-                      onError={(e) => {
-                        e.currentTarget.onerror = null;
-                        e.currentTarget.src = svgFallback;
-                      }}
-                    />
-                  )}
-                  <span className="text-xs font-semibold text-gray-600 mt-2">
-                    {t.name}
-                  </span>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-
-        <style>{`
-          @keyframes marquee {
-            0% { transform: translateX(0); }
-            100% { transform: translateX(-33.333%); }
-          }
-          .animate-marquee {
-            display: flex;
-            width: calc(300%);
-            animation: marquee linear infinite;
-          }
-          .animate-marquee:hover {
-            animation-play-state: paused;
-          }
-        `}</style>
-      </section>
+      {/* TOOLS SHOWCASE */}
+      <ToolingPartnersShowcase
+        eyebrow="Content Tools"
+        heading="Editorial & SEO Platforms We Use"
+        tools={tools}
+      />
 
       
 

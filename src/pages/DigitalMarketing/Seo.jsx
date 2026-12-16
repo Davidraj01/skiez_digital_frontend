@@ -2,33 +2,45 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
+import { Wrench, FileCode2, BookOpen, Link2, LineChart } from "lucide-react";
+import CreativeFeatureGrid from "@/components/ui/CreativeFeatureGrid";
 
 export default function SEO() {
   const services = [
     {
       title: "Website SEO Audit",
       text: "Crawlability, indexability, structured data and Core Web Vitals fixes to ensure search engines can find and rank your pages.",
-      icon: "🛠️",
+      icon: Wrench,
+      ctaLabel: "Get an audit",
+      ctaHref: "/contact",
     },
     {
       title: "Web-page Optimization",
       text: "Keyword-mapped content, semantic HTML, meta tags and schema to increase relevance and CTR.",
-      icon: "✍️",
+      icon: FileCode2,
+      ctaLabel: "Get an audit",
+      ctaHref: "/contact",
     },
     {
       title: "Content Strategy & Creation",
       text: "Topical clusters, pillar pages and conversion-focused content that ranks and converts visitors.",
-      icon: "📚",
+      icon: BookOpen,
+      ctaLabel: "Get an audit",
+      ctaHref: "/contact",
     },
     {
       title: "Link Building & Outreach",
       text: "High-quality editorial links, digital PR and outreach that move the needle without risking penalties.",
-      icon: "🔗",
+      icon: Link2,
+      ctaLabel: "Get an audit",
+      ctaHref: "/contact",
     },
     {
       title: "Keyword Analysis",
       text: "Local citations, review management and Google Business Profile optimization for higher local visibility.",
-      icon: "📈",
+      icon: LineChart,
+      ctaLabel: "Get an audit",
+      ctaHref: "/contact",
     },
   ];
 
@@ -126,30 +138,7 @@ export default function SEO() {
           Our SEO Services
         </motion.h2>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-6">
-          {services.map((s, idx) => (
-            <motion.article
-              key={idx}
-              initial={{ opacity: 0, y: 8 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.45, delay: idx * 0.06 }}
-              className="p-6 bg-white rounded-2xl shadow-md border border-gray-100 hover:shadow-xl transition"
-            >
-              <div className="text-3xl">{s.icon}</div>
-              <h3 className="text-lg font-semibold mt-4 mb-2">{s.title}</h3>
-              <p className="text-gray-600 text-sm">{s.text}</p>
-              <div className="mt-4">
-                <Link
-                  to="/contact"
-                  className="text-teal-600 font-medium hover:underline"
-                >
-                  Get an audit →
-                </Link>
-              </div>
-            </motion.article>
-          ))}
-        </div>
+        <CreativeFeatureGrid items={services} columns={5} />
       </section>
 
       {/* STATS */}

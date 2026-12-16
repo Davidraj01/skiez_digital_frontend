@@ -1,6 +1,9 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
+import { Crosshair, BrainCircuit, LayoutGrid, BarChart3 } from "lucide-react";
+import CreativeFeatureGrid from "@/components/ui/CreativeFeatureGrid";
+import ToolingPartnersShowcase from "@/components/ui/ToolingPartnersShowcase";
 
 /**
  * Meta Ads — Skiez Digital
@@ -15,22 +18,22 @@ export default function MetaAds() {
   // --- What we do / feature cards (pulled from your copy) ---
   const features = [
     {
-      icon: "🎯",
+      icon: Crosshair,
       title: "Precise Targeting",
       text: "Reach the right audience using demographics, interests, behaviours, custom & lookalike audiences.",
     },
     {
-      icon: "🧠",
+      icon: BrainCircuit,
       title: "AI Optimisation & A/B Tests",
       text: "Leverage Meta’s AI, split tests and real-time dashboards to continually lift engagement & conversions.",
     },
     {
-      icon: "🖼️",
+      icon: LayoutGrid,
       title: "Creative Formats",
       text: "Video, carousel, reels, stories & collection ads built to Meta specs so they load fast & look great.",
     },
     {
-      icon: "📊",
+      icon: BarChart3,
       title: "Measurement & Scale",
       text: "Granular analytics, pixel/CAPI tracking and iterative scaling to maximise ROAS and lower CPA.",
     },
@@ -114,13 +117,6 @@ export default function MetaAds() {
       a: "Absolutely. We design to the latest image/video sizes, character limits and placement rules so ads render fast and perform well across devices.",
     },
   ];
-
-  const svgFallback = `data:image/svg+xml;utf8,${encodeURIComponent(
-    `<svg xmlns='http://www.w3.org/2000/svg' width='120' height='40'>
-      <rect width='100%' height='100%' fill='%23F3FCFB'/>
-      <text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-size='10' fill='%23006666'>logo</text>
-    </svg>`
-  )}`;
 
   return (
     <main className="bg-white text-gray-900">
@@ -240,26 +236,7 @@ export default function MetaAds() {
         >
           What we do
         </motion.h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {features.map((s, idx) => (
-            <motion.article
-              key={idx}
-              initial={{ opacity: 0, y: 8 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.45, delay: idx * 0.06 }}
-              className="group p-6 bg-white rounded-2xl shadow-md border border-gray-100 hover:shadow-xl transition-all duration-300 hover:bg-teal-300/10 hover:border-teal-300"
-            >
-              <div className="text-3xl transition-transform duration-300 group-hover:scale-110 group-hover:text-teal-600">
-                {s.icon}
-              </div>
-              <h3 className="text-lg font-semibold mt-4 mb-2 text-gray-900 group-hover:text-teal-700">
-                {s.title}
-              </h3>
-              <p className="text-gray-600 text-sm">{s.text}</p>
-            </motion.article>
-          ))}
-        </div>
+        <CreativeFeatureGrid items={features} columns={2} />
       </section>
 
       {/* WHY YOU NEED META ADS */}
@@ -309,46 +286,12 @@ export default function MetaAds() {
         </div>
       </section>
 
-      {/* TOOLKIT MARQUEE */}
-      <section className="py-12 border-t border-gray-100 bg-white overflow-hidden relative">
-        <div className="max-w-6xl mx-auto px-6 md:px-12 text-center">
-          <h4 className="text-lg font-bold text-gray-700 uppercase tracking-wider mb-8">
-            Meta Ads Toolkit
-          </h4>
-          <div className="relative flex overflow-hidden mb-6">
-            <div
-              className="flex gap-16 animate-marquee whitespace-nowrap"
-              style={{ animationDuration: "40s" }}
-            >
-              {[...tools, ...tools, ...tools].map((t, i) => (
-                <div
-                  key={`${t.name}-${i}`}
-                  className="flex flex-col items-center justify-center transition-transform hover:scale-110 min-w-[120px]"
-                >
-                  <img
-                    src={t.logo}
-                    alt={t.name}
-                    className="h-10 w-auto object-contain"
-                    loading="lazy"
-                    onError={(e) => {
-                      e.currentTarget.onerror = null;
-                      e.currentTarget.src = svgFallback;
-                    }}
-                  />
-                  <span className="text-xs font-semibold text-gray-600 mt-2">
-                    {t.name}
-                  </span>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-        <style>{`
-          @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-33.333%); } }
-          .animate-marquee { display:flex; width:calc(300%); animation: marquee 38s linear infinite; }
-          .animate-marquee:hover { animation-play-state: paused; }
-        `}</style>
-      </section>
+      {/* TOOLKIT SHOWCASE */}
+      <ToolingPartnersShowcase
+        eyebrow="Meta Ads Toolkit"
+        heading="Ad Platforms & Tracking Stack"
+        tools={tools}
+      />
 
       {/* FAQ */}
       <section className="bg-gray-50 py-16">

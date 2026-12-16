@@ -2,8 +2,11 @@
 import React, { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
+import { Radar, UsersRound, BarChart3 } from "lucide-react";
 import canvaLogo from "../../assets/canva.png";
 import { api, assetUrl } from "@/lib/api";
+import CreativeFeatureGrid from "@/components/ui/CreativeFeatureGrid";
+import ToolingPartnersShowcase from "@/components/ui/ToolingPartnersShowcase";
 
 export default function SocialMediaMarketing() {
   const [preview, setPreview] = useState(null);
@@ -46,17 +49,17 @@ export default function SocialMediaMarketing() {
     {
       title: "Trend Spotting",
       desc: "We analyse emerging platform trends and adapt them into your content plan before they peak.",
-      icon: "🔎",
+      icon: Radar,
     },
     {
       title: "UGC Integration",
       desc: "We blend influencer and user-generated content to humanize your brand and boost credibility.",
-      icon: "🤝",
+      icon: UsersRound,
     },
     {
       title: "Analytics & Optimization",
       desc: "Deep dive reporting on CTR, engagement and conversion metrics to refine strategy each month.",
-      icon: "📊",
+      icon: BarChart3,
     },
   ];
 
@@ -64,25 +67,29 @@ export default function SocialMediaMarketing() {
   const tools = [
     {
       name: "Canva",
+      role: "Creative Design",
       logo: canvaLogo,
     },
     {
-      name: "Light Room",
+      name: "Lightroom",
+      role: "Photo Grading",
       logo: "https://upload.wikimedia.org/wikipedia/commons/b/b6/Adobe_Photoshop_Lightroom_CC_logo.svg",
     },
     {
       name: "Meta Ads",
+      role: "Paid Social",
       logo: "https://www.vectorlogo.zone/logos/facebook/facebook-icon.svg",
     },
     {
-      name: "publer",
+      name: "Publer",
+      role: "Scheduling",
       logo: "https://cdn.brandfetch.io/idt2HRhezv/w/180/h/180/theme/dark/logo.png?c=1dxbfHSJFAPEGdCLU4o5B",
     },
     {
       name: "Hootsuite",
+      role: "Social Analytics",
       logo: "https://cdn.brandfetch.io/id9Up4qFxi/theme/dark/symbol.svg?c=1dxbfHSJFAPEGdCLU4o5B",
     },
-    
   ];
 
   return (
@@ -219,54 +226,30 @@ export default function SocialMediaMarketing() {
 
       {/* SOCIAL MEDIA HIGHLIGHTS */}
       <section className="max-w-7xl mx-auto px-6 md:px-12 py-16">
-        <motion.h2
+        <motion.div
           initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="text-3xl md:text-4xl font-bold text-center mb-8"
+          className="text-center max-w-2xl mx-auto mb-10"
         >
-          Social Media Highlights
-        </motion.h2>
+          <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-50 border border-teal-100 text-[11px] font-bold uppercase tracking-[0.14em] text-teal-700 mb-3">
+            Strategic Edge
+          </span>
+          <h2 className="text-3xl md:text-4xl font-bold text-slate-900">
+            Social Media Highlights
+          </h2>
+        </motion.div>
 
-        <div className="grid md:grid-cols-3 gap-6">
-          {highlights.map((h, i) => (
-            <motion.div
-              key={i}
-              initial={{ opacity: 0, y: 10 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: i * 0.08 }}
-              className="p-6 bg-white rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition"
-            >
-              <div className="text-4xl mb-3">{h.icon}</div>
-              <h3 className="text-lg font-semibold mb-2">{h.title}</h3>
-              <p className="text-gray-600 text-sm leading-relaxed">{h.desc}</p>
-            </motion.div>
-          ))}
-        </div>
+        <CreativeFeatureGrid items={highlights} columns={3} />
       </section>
 
       {/* TOOLS */}
-      <section className="py-12 border-t border-gray-100 bg-white overflow-hidden relative">
-        <div className="max-w-6xl mx-auto px-6 md:px-12 text-center">
-          <h4 className="text-lg font-bold text-gray-700 uppercase tracking-wider mb-8">
-            Tooling & partners
-          </h4>
-          <div className="grid grid-cols-2 md:grid-cols-5 gap-6 items-center">
-            {tools.map((t, i) => (
-              <div key={i} className="flex items-center justify-center p-4">
-                <img
-                  src={t.logo}
-                  alt={t.name}
-                  className="h-10 object-contain"
-                  loading="lazy"
-                />
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <ToolingPartnersShowcase
+        eyebrow="Tooling & Partners"
+        heading="Platforms Powering Our Social Campaigns"
+        tools={tools}
+      />
 
       <section className="bg-gray-50 py-16">
         <div className="max-w-4xl mx-auto px-6">

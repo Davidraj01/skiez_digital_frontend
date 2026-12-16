@@ -58,7 +58,7 @@ const StackHome = () => {
         <h2 className="section-title">Why Choose Skiez Digital</h2>
       </Section>
 
-      <main style={{ padding: 24 }}>
+      <main className="px-2 sm:px-6 py-4">
         <ScrollStack useWindowScroll>
           {items.map((it, idx) => {
             const isReversed = idx % 2 === 1; // zigzag: even -> image right, odd -> image left
@@ -74,7 +74,7 @@ const StackHome = () => {
 
                     <Content>
                       <h3 className="text-white">{it.title}</h3>
-                      <p className="text-white/85">{it.text}</p>
+                      <p className="text-white">{it.text}</p>
                     </Content>
                   </CardInner>
                 </Clip>
@@ -94,7 +94,7 @@ const Section = styled.section`
   text-align: center;
 
   .section-title {
-    font-size: 2rem;
+    font-size: clamp(1.65rem, 1.3rem + 1.2vw, 2.5rem);
     font-weight: 700;
     margin-bottom: 10px;
     color: #111827;
@@ -109,6 +109,11 @@ const Clip = styled.div`
   padding: 28px; /* inner spacing so image & content don't touch edges */
   margin: 20px 0;
   box-shadow: 0 18px 40px rgba(2, 6, 23, 0.12);
+
+  @media (max-width: 640px) {
+    padding: 18px;
+    margin: 12px 0;
+  }
 `;
 
 /* CardInner: aligns image + content; flips when reverse=true */
@@ -165,15 +170,17 @@ const Content = styled.div`
   min-width: 0; /* keep text from overflowing */
   color: white;
 
-  h2 {
+  h2,
+  h3 {
     margin: 0 0 12px 0;
-    font-size: 1.375rem;
+    font-size: clamp(1.2rem, 1.05rem + 0.6vw, 1.65rem);
     font-weight: 700;
   }
 
   p {
     margin: 0;
-    line-height: 1.6;
+    font-size: clamp(0.95rem, 0.9rem + 0.25vw, 1.1rem);
+    line-height: 1.65;
     color: rgba(255, 255, 255, 0.92);
   }
 

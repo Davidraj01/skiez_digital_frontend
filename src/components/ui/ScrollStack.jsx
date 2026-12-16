@@ -12,7 +12,7 @@
 
     return (
       <div
-        className={`scroll-stack-card relative w-full h-80 my-8 rounded-[24px]  box-border origin-top will-change-transform ${itemClassName}`.trim()}
+        className={`scroll-stack-card relative w-full min-h-[300px] sm:min-h-[320px] h-auto my-6 sm:my-8 rounded-[24px] box-border origin-top will-change-transform ${itemClassName}`.trim()}
         style={style}
       >
         {children}
@@ -436,7 +436,7 @@
         className={containerClassName}
         style={containerStyles}
       >
-        <div className="scroll-stack-inner pt-[20vh] px-20 pb-[100vh] min-h-screen">
+        <div className="scroll-stack-inner pt-8 sm:pt-14 md:pt-[10vh] px-3 sm:px-8 md:px-14 lg:px-20 pb-12 sm:pb-20 md:pb-28 min-h-[60vh]">
           {children}
           <div className="scroll-stack-end w-full h-px" />
         </div>

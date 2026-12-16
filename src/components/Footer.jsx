@@ -7,15 +7,15 @@ const Footer = () => {
       className="bg-[#0f1724] text-gray-300 pt-16 pb-6"
       style={{ position: "relative", zIndex: 40 }}
     >
-      <div className="max-w-7xl mx-auto px-6 lg:px-10">
+      <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-10">
         {/* Top Section */}
-        <div className="grid grid-cols-1 lg:grid-cols-4 gap-10 mb-10">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-10 mb-10">
           {/* Brand & Description */}
-          <div className="col-span-2">
+          <div className="sm:col-span-2">
             <img
               src="/skiez-logo.png"
               alt="Skiez Digital Logo"
-              className="h-14 w-22 mb-5 rounded-lg"
+              className="h-16 sm:h-[72px] w-auto mb-5 rounded-lg object-contain"
               style={{ display: "block" }}
             />
 
@@ -247,9 +247,9 @@ const Footer = () => {
         </div>
 
         {/* Bottom Bar */}
-        <div className="flex flex-col md:flex-row items-center justify-between border-t border-gray-700 pt-6 text-sm text-gray-400">
+        <div className="flex flex-col md:flex-row items-center justify-between gap-4 border-t border-gray-700 pt-6 text-xs sm:text-sm text-gray-400 text-center md:text-left">
           <p>© {new Date().getFullYear()} Skiez Digital. All Rights Reserved.</p>
-          <ul className="flex gap-6 mt-3 md:mt-0">
+          <ul className="inline-flex flex-wrap items-center justify-center gap-5 sm:gap-6">
             <li>
               <a href="/privacy" className="hover:text-sky-400 transition">
                 Privacy Policy

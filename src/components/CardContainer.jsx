@@ -1,270 +1,198 @@
 import React from "react";
-import styled from "styled-components";
+import { Link } from "react-router-dom";
+import { ArrowUpRight } from "lucide-react";
+import uiUxImg from "../assets/UiUxHero.jpg";
+import webDevImg from "../assets/web-development.jpg";
+import mobileAppImg from "../assets/MobileAppHero.jpg";
 
-/* -------------------------
-   Data
-   ------------------------- */
-const gradients = [
-  "linear-gradient(744deg, #af40ff, #5b42f3 60%, #00ddeb)",
-  "linear-gradient(744deg, #ff7eb3, #ff758c 60%, #ffb199)",
-  "linear-gradient(744deg, #4facfe, #00f2fe 60%, #43e97b)",
-  "linear-gradient(744deg, #ff9a9e, #fad0c4 60%, #fad0c4)",
-  "linear-gradient(744deg, #a18cd1, #fbc2eb 60%, #fad0c4)",
-  "linear-gradient(744deg, #89f7fe, #66a6ff 60%, #005bea)",
-  "linear-gradient(744deg, #f6d365, #fda085 60%, #ff9a44)",
-  "linear-gradient(744deg, #84fab0, #8fd3f4 60%, #43cea2)",
-  "linear-gradient(744deg, #c471ed, #f64f59 60%, #12c2e9)",
-  "linear-gradient(744deg, #f093fb, #f5576c 60%, #4facfe)",
-];
-
-const cardInfo = [
+const SERVICES = [
   {
     title: "UI / UX Design",
-    name: "Designing intuitive, engaging, and seamless user experiences and interfaces.",
+    desc: "Designing intuitive, engaging, and seamless user experiences and interfaces.",
+    href: "/services/ui-ux",
+    image: uiUxImg,
   },
   {
     title: "Web Development",
-    name: "Web development builds fast, secure, and responsive websites combining creative design, coding, and seamless user experience.",
+    desc: "Building fast, secure, and responsive websites with clean architecture and seamless UX.",
+    href: "/services/web-development",
+    image: webDevImg,
   },
   {
     title: "Mobile App Development",
-    name: "Mobile development creates high-performing, user-friendly apps with intuitive design, smooth navigation, and cross-platform compatibility.",
+    desc: "Creating high-performing iOS and Android apps with smooth cross-platform experiences.",
+    href: "/services/mobile-apps",
+    image: mobileAppImg,
   },
   {
     title: "Full Stack Development",
-    name: "Full-stack development builds complete web solutions managing both front-end interfaces and back-end servers for seamless performance.",
+    desc: "Delivering end-to-end web solutions across resilient front-end and back-end systems.",
+    href: "/services/web-development",
+    image:
+      "https://images.unsplash.com/photo-1547658719-da2b51169166?auto=format&fit=crop&w=900&q=80",
   },
   {
     title: "SEO",
-    name: "SEO enhances website visibility on search engines through optimized content, keywords, performance, and user experience",
+    desc: "Enhancing search visibility through technical optimization, keywords, and high-intent content.",
+    href: "/services/digital-marketing/seo",
+    image:
+      "https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&fit=crop&w=900&q=80",
   },
   {
     title: "Content Marketing",
-    name: "Content marketing builds trust and engagement through valuable, consistent, and audience-focused digital storytelling.",
+    desc: "Building brand trust and engagement through consistent, audience-focused storytelling.",
+    href: "/services/digital-marketing/content-marketing",
+    image:
+      "https://images.unsplash.com/photo-1492724441997-5dc865305da7?auto=format&fit=crop&w=900&q=80",
   },
   {
     title: "E-mail Marketing",
-    name: "Email marketing builds relationships through personalized messages that engage, nurture trust, and drive conversions",
+    desc: "Nurturing customer relationships through personalized automated journeys that convert.",
+    href: "/services/digital-marketing/email-marketing",
+    image:
+      "https://images.unsplash.com/photo-1508830524289-0adcbe822b40?auto=format&fit=crop&w=900&q=80",
   },
   {
     title: "Social Media Marketing",
-    name: "Social media marketing boosts brand visibility and engagement through creative content, ads, and authentic audience interaction.",
+    desc: "Boosting brand visibility and authentic audience interaction across social platforms.",
+    href: "/services/digital-marketing/social-media",
+    image:
+      "https://images.unsplash.com/photo-1643503640904-75c1a2093570?auto=format&fit=crop&w=900&q=80",
   },
   {
-    title: "Meta ads",
-    name: "Meta Ads drive targeted engagement and sales through personalized campaigns across Facebook, Instagram, and other Meta platforms",
+    title: "Meta Ads",
+    desc: "Driving targeted leads and sales with personalized campaigns across Facebook & Instagram.",
+    href: "/services/digital-marketing/meta-ads",
+    image:
+      "https://images.unsplash.com/photo-1665799871677-f1fd17338b43?auto=format&fit=crop&w=900&q=80",
   },
   {
-    title: "Google Campaign",
-    name: "Google Campaigns promote brands through targeted ads across Search, YouTube, and Display Networks to drive results.",
+    title: "Google Campaigns",
+    desc: "Promoting brands at peak intent across Google Search, YouTube, and Display Networks.",
+    href: "/services/digital-marketing/google-campaigns",
+    image:
+      "https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=900&q=80",
   },
 ];
 
-/* -------------------------
-   Component
-   ------------------------- */
+function ServiceCard({ item }) {
+  return (
+    <Link
+      to={item.href}
+      className="service-card group relative w-[248px] sm:w-[310px] md:w-[355px] h-[300px] sm:h-[365px] shrink-0 rounded-[20px] overflow-hidden bg-slate-900 shadow-[0_14px_34px_-12px_rgba(15,23,42,0.28)] ring-1 ring-slate-900/10 hover:-translate-y-1.5 hover:ring-2 hover:ring-teal-400 hover:shadow-[0_24px_52px_-12px_rgba(20,184,166,0.45)] transition-all duration-300 select-none"
+    >
+      {/* Background Photography */}
+      <img
+        src={item.image}
+        alt={item.title}
+        loading="lazy"
+        className="absolute inset-0 w-full h-full object-cover transition-all duration-500 ease-out group-hover:scale-105 group-hover:brightness-115 group-hover:saturate-110"
+      />
+
+      {/* Deep Navy Bottom Gradient Overlay (lightens slightly on hover for bright reveal) */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 bg-gradient-to-t from-[#060e20] via-[#060e20]/70 to-slate-950/20 group-hover:from-[#060e20]/90 group-hover:via-[#060e20]/40 group-hover:to-transparent transition-all duration-300"
+      />
+
+      {/* Top-Right Centered Hover Arrow */}
+      <span
+        style={{
+          display: "grid",
+          placeItems: "center",
+        }}
+        className="absolute top-5 right-5 z-10 w-9 h-9 rounded-full bg-white/25 backdrop-blur-md border border-white/40 text-white opacity-0 scale-90 group-hover:opacity-100 group-hover:scale-100 group-hover:bg-teal-400 group-hover:border-teal-300 group-hover:text-slate-950 shadow-lg transition-all duration-300"
+      >
+        <ArrowUpRight className="w-4 h-4" strokeWidth={2.25} />
+      </span>
+
+      {/* Bottom Content Stack */}
+      <div className="absolute inset-x-0 bottom-0 z-10 p-5 sm:p-6 md:p-7">
+        <div className="w-8 h-[2px] bg-white/75 mb-3.5 transition-all duration-300 group-hover:w-14 group-hover:bg-teal-400" />
+
+        <h3 className="text-[20px] sm:text-[22px] font-bold text-white leading-snug tracking-[-0.015em]">
+          {item.title}
+        </h3>
+
+        <p className="text-[13.5px] text-white/95 mt-2 leading-relaxed line-clamp-2 font-normal">
+          {item.desc}
+        </p>
+      </div>
+    </Link>
+  );
+}
+
 const CardContainer = () => {
   return (
-    <Section>
-      <h2 className="section-title">Our Services</h2>
+    <section className="relative bg-white py-14 md:py-20 overflow-hidden">
+      <style>{`
+        @keyframes services-marquee {
+          0% {
+            transform: translate3d(0, 0, 0);
+          }
+          100% {
+            transform: translate3d(-50%, 0, 0);
+          }
+        }
+        .services-marquee-track {
+          display: flex;
+          width: max-content;
+          animation: services-marquee 42s linear infinite;
+          will-change: transform;
+        }
+        .services-marquee-wrapper:hover .services-marquee-track {
+          animation-play-state: paused;
+        }
+        .services-marquee-wrapper:hover .service-card:not(:hover) {
+          opacity: 0.72;
+          filter: brightness(0.84);
+        }
+        .services-marquee-wrapper .service-card:hover {
+          opacity: 1;
+          filter: brightness(1.06);
+        }
+      `}</style>
 
-      <MarqueeContainer>
-        <MarqueeTrack>
-          {/* Original row */}
-          <CardRow>
-            {cardInfo.map((item, i) => (
-              <Card key={`c-${i}`} gradient={gradients[i % gradients.length]}>
-                <div className="e-card">
-                  <div className="wave" />
-                  <div className="wave" />
-                  <div className="wave" />
+      {/* Centered Heading */}
+      <div className="max-w-7xl mx-auto px-6 text-center mb-10 md:mb-12">
+        <h2 className="text-3xl md:text-4xl font-extrabold text-slate-950 tracking-[-0.025em]">
+          Our Services
+        </h2>
+      </div>
 
-                  <div className="cardInner">
-                    {/* FRONT: title */}
-                    <div className="cardFace front">
-                      <div className="infotop">{item.title}</div>
-                    </div>
+      {/* Continuous Horizontal Scrolling Cards */}
+      <div className="services-marquee-wrapper relative w-full overflow-hidden">
+        {/* Soft Side Fade Masks */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 left-0 w-6 sm:w-16 md:w-20 bg-gradient-to-r from-white to-transparent z-20"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 right-0 w-6 sm:w-16 md:w-20 bg-gradient-to-l from-white to-transparent z-20"
+        />
 
-                    {/* BACK: name */}
-                    <div className="cardFace back">
-                      <div className="backOnlyName">{item.name}</div>
-                    </div>
-                  </div>
-                </div>
-              </Card>
+        <div className="services-marquee-track py-5">
+          {/* Original Row */}
+          <div className="flex items-stretch gap-4 sm:gap-6 md:gap-7 pr-4 sm:pr-6 md:pr-7">
+            {SERVICES.map((item) => (
+              <ServiceCard key={item.title} item={item} />
             ))}
-          </CardRow>
+          </div>
 
-          {/* Duplicate row for smooth looping */}
-          <CardRow aria-hidden="true">
-            {cardInfo.map((item, i) => (
-              <Card key={`dup-${i}`} gradient={gradients[i % gradients.length]}>
-                <div className="e-card">
-                  <div className="wave" />
-                  <div className="wave" />
-                  <div className="wave" />
-
-                  <div className="cardInner">
-                    <div className="cardFace front">
-                      <div className="infotop">{item.title}</div>
-                    </div>
-                    <div className="cardFace back">
-                      <div className="backOnlyName">{item.name}</div>
-                    </div>
-                  </div>
-                </div>
-              </Card>
+          {/* Duplicate Row for Seamless Loop */}
+          <div
+            aria-hidden="true"
+            className="flex items-stretch gap-4 sm:gap-6 md:gap-7 pr-4 sm:pr-6 md:pr-7"
+          >
+            {SERVICES.map((item) => (
+              <ServiceCard key={`dup-${item.title}`} item={item} />
             ))}
-          </CardRow>
-        </MarqueeTrack>
-      </MarqueeContainer>
-    </Section>
+          </div>
+        </div>
+      </div>
+    </section>
   );
 };
-
-/* -------------------------
-   Styles
-   ------------------------- */
-
-const Section = styled.section`
-  padding: 40px 20px 80px;
-  text-align: center;
-
-  .section-title {
-    font-size: 2rem;
-    font-weight: 700;
-    margin-top: -20px;
-    margin-bottom: -20px;
-    color: #111827;
-  }
-`;
-
-const MarqueeContainer = styled.div`
-  width: 100%;
-  overflow: hidden;
-  position: relative;
-  margin: 40px 0;
-`;
-
-
-const MarqueeTrack = styled.div`
-  display: flex;
-  flex-wrap: nowrap;
-  animation: scroll 30s linear infinite;
-  width: max-content;
-
-  &:hover {
-    animation-play-state: paused;
-  }
-
-  @keyframes scroll {
-    from {
-      transform: translateX(0);
-    }
-    to {
-      transform: translateX(-50%);
-    }
-  }
-`;
-
-const CardRow = styled.div`
-  display: flex;
-  gap: 40px;
-  padding: 12px 32px;
-  flex: 0 0 auto;
-`;
-
-const Card = styled.div`
-  width: 260px;
-  flex: 0 0 auto;
-
-  .e-card {
-    background: transparent;
-    box-shadow: 0px 10px 26px rgba(0, 0, 0, 0.08);
-    position: relative;
-    width: 100%;
-    height: 360px;
-    border-radius: 16px;
-    overflow: hidden;
-  }
-
-  .wave {
-    position: absolute;
-    width: 540px;
-    height: 700px;
-    opacity: 0.6;
-    left: 0;
-    top: 0;
-    margin-left: -50%;
-    margin-top: -70%;
-    background: ${({ gradient }) => gradient};
-    border-radius: 40%;
-    animation: wave 55s infinite linear;
-    z-index: 0;
-  }
-
-  .wave:nth-child(2),
-  .wave:nth-child(3) {
-    top: 210px;
-  }
-
-  @keyframes wave {
-    0% {
-      transform: rotate(0deg);
-    }
-    100% {
-      transform: rotate(360deg);
-    }
-  }
-
-  /* --- Flip Animation --- */
-  .cardInner {
-    position: absolute;
-    inset: 0;
-    transform-style: preserve-3d;
-    transition: transform 0.6s ease;
-  }
-
-  &:hover .cardInner {
-    transform: rotateY(180deg);
-  }
-
-  .cardFace {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    backface-visibility: hidden;
-    color: white;
-    font-weight: 700;
-    font-size: 20px;
-  }
-
-  .cardFace.back {
-    transform: rotateY(180deg);
-  }
-
-  .infotop {
-    z-index: 2;
-  }
-
-  .backOnlyName {
-    z-index: 2;
-  }
-
-  @media (max-width: 900px) {
-    width: 220px;
-    .e-card {
-      height: 320px;
-    }
-  }
-  @media (max-width: 600px) {
-    width: 180px;
-    .e-card {
-      height: 270px;
-    }
-  }
-`;
 
 export default CardContainer;

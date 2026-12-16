@@ -1,0 +1,258 @@
+/* ==========================================================================
+   SKIEZ DIGITAL — Smooth 60fps Glassmorphism Greeting Popup (Zero Repaint Jank)
+   ========================================================================== */
+
+.skz-greet-layer {
+  position: relative;
+  z-index: 22;
+  width: 100%;
+  max-width: 1120px;
+  margin: 84px auto 0;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.skz-greet-card {
+  pointer-events: auto;
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  max-width: 470px;
+  border-radius: 22px;
+  padding: 32px 30px 28px;
+  text-align: center;
+  background: linear-gradient(
+    148deg,
+    rgba(8, 22, 42, 0.94) 0%,
+    rgba(5, 9, 17, 0.96) 100%
+  );
+  border: 1px solid rgba(212, 175, 55, 0.45);
+  box-shadow:
+    0 24px 56px -14px rgba(5, 8, 15, 0.85),
+    inset 0 1px 0 rgba(232, 213, 163, 0.28);
+  will-change: transform, opacity;
+  animation: skz-greet-enter 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes skz-greet-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+/* Pure GPU translate3d sheen across greeting card */
+.skz-greet-sheen {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 55%;
+  height: 100%;
+  pointer-events: none;
+  background: linear-gradient(
+    105deg,
+    transparent 0%,
+    rgba(232, 213, 163, 0.08) 45%,
+    rgba(248, 250, 252, 0.14) 50%,
+    transparent 60%
+  );
+  will-change: transform;
+  animation: skz-card-sheen 5.6s ease-in-out infinite;
+}
+
+@keyframes skz-card-sheen {
+  0% {
+    transform: translate3d(-160%, 0, 0);
+  }
+  70%,
+  100% {
+    transform: translate3d(260%, 0, 0);
+  }
+}
+
+/* Pure GPU scaleX 10-second visual progress indicator along bottom edge */
+.skz-greet-progress {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: rgba(248, 250, 252, 0.08);
+  pointer-events: none;
+}
+
+.skz-greet-progress-fill {
+  height: 100%;
+  width: 100%;
+  transform-origin: left center;
+  background: linear-gradient(90deg, #9d1d2b, #d4af37, #e8d5a3);
+  will-change: transform;
+  animation: skz-progress-10s 10s linear forwards;
+}
+
+@keyframes skz-progress-10s {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.skz-greet-top-rule {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2.5px;
+  background: linear-gradient(90deg, #9d1d2b, #e8d5a3, #d4af37, #9d1d2b);
+}
+
+.skz-greet-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 13px;
+  border-radius: 9999px;
+  background: rgba(212, 175, 55, 0.12);
+  border: 1px solid rgba(212, 175, 55, 0.36);
+  font-family: "Roboto", ui-sans-serif, system-ui, sans-serif;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #e8d5a3;
+  margin-bottom: 14px;
+}
+
+.skz-greet-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: #9d1d2b;
+  box-shadow: 0 0 8px #d4af37;
+}
+
+.skz-greet-title {
+  margin: 0 0 8px;
+  font-family: "Roboto", ui-sans-serif, system-ui, sans-serif;
+  font-size: clamp(1.75rem, 3.6vw, 2.5rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+  background: linear-gradient(120deg, #f8fafc 18%, #e8d5a3 64%, #d4af37 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.skz-greet-sub {
+  margin: 0 0 12px;
+  font-family: "Roboto", ui-sans-serif, system-ui, sans-serif;
+  font-size: clamp(0.95rem, 1.5vw, 1.08rem);
+  font-weight: 600;
+  line-height: 1.42;
+  color: #f8fafc;
+}
+
+.skz-greet-copy {
+  margin: 0 0 22px;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: #cbd5e1;
+}
+
+.skz-greet-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.skz-greet-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px 24px;
+  border-radius: 12px;
+  border: 1px solid rgba(232, 213, 163, 0.55);
+  background: linear-gradient(135deg, #9d1d2b 0%, #be123c 100%);
+  color: #f8fafc;
+  font-family: "Roboto", ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  box-shadow:
+    0 12px 26px -6px rgba(157, 29, 43, 0.65),
+    0 0 18px rgba(212, 175, 55, 0.24);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.skz-greet-cta:hover {
+  transform: translateY(-2px);
+  border-color: #f8fafc;
+  box-shadow:
+    0 16px 32px -6px rgba(190, 18, 60, 0.75),
+    0 0 24px rgba(232, 213, 163, 0.42);
+}
+
+.skz-greet-cta:focus-visible {
+  outline: 2px solid #e8d5a3;
+  outline-offset: 2px;
+}
+
+.skz-greet-timer {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #94a3b8;
+}
+
+@media (max-width: 900px) {
+  .skz-greet-layer {
+    margin-top: 64px;
+    justify-content: center;
+    padding: 0 16px;
+  }
+
+  .skz-greet-card {
+    max-width: 440px;
+    text-align: center;
+    padding: 26px 22px 22px;
+  }
+
+  .skz-greet-actions {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .skz-greet-card {
+    padding: 22px 18px 20px;
+    border-radius: 18px;
+  }
+
+  .skz-greet-cta {
+    width: 100%;
+    padding: 12px 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skz-greet-card,
+  .skz-greet-sheen,
+  .skz-greet-progress-fill {
+    animation: none !important;
+  }
+}

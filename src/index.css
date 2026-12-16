@@ -10,9 +10,26 @@
   --muted: #94a3b8;
 }
 
+html,
 body {
-  /* @apply bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-slate-100 antialiased; */
-  font-family: 'Poppins', ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  overflow-x: clip;
+  max-width: 100%;
+}
+
+html {
+  font-size: clamp(15px, 14.2px + 0.25vw, 18.2px);
+}
+
+body {
+  font-family: 'Roboto', ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: #090d16;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Roboto', ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
 /* small helper */

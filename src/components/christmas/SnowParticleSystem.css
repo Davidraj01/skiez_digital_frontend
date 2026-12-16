@@ -1,0 +1,162 @@
+/* ==========================================================================
+   SKIEZ DIGITAL — Ultra-Smooth GPU Crystalline Snow & Gold Starlight System
+   Zero per-frame blur() or drop-shadow() repaints for locked 60fps performance
+   ========================================================================== */
+
+.skz-snow-root {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  contain: layout style size;
+}
+
+.skz-snow-root--intro {
+  z-index: 6;
+}
+
+.skz-snow-root--ambient {
+  z-index: 9985;
+}
+
+.skz-snow-particle {
+  position: absolute;
+  top: -28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  will-change: transform, opacity;
+  animation-name: skz-snow-glide;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+/* Soft orb flurries (pure radial gradients, zero costly blur filter) */
+.skz-snow-particle--fg,
+.skz-snow-particle--mg,
+.skz-snow-particle--bg {
+  border-radius: 9999px;
+}
+
+.skz-snow-particle--fg {
+  background: radial-gradient(
+    circle at 35% 35%,
+    #f8fafc 0%,
+    rgba(224, 242, 254, 0.78) 52%,
+    rgba(186, 230, 253, 0) 100%
+  );
+}
+
+.skz-snow-particle--mg {
+  background: radial-gradient(
+    circle at 35% 35%,
+    #ffffff 0%,
+    #e0f2fe 65%,
+    rgba(14, 165, 233, 0) 100%
+  );
+  border: 0.5px solid rgba(13, 148, 136, 0.2);
+}
+
+.skz-snow-particle--bg {
+  background: radial-gradient(
+    circle at 40% 40%,
+    #f8fafc 0%,
+    rgba(232, 213, 163, 0.56) 60%,
+    rgba(232, 213, 163, 0) 100%
+  );
+}
+
+/* Crystalline SVG Snowflake & Diamond Sparkle containers (pure GPU rotation) */
+.skz-snow-particle--crystal svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  will-change: transform;
+  animation: skz-crystal-spin 13s linear infinite;
+}
+
+.skz-snow-particle--star svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  will-change: transform, opacity;
+  animation: skz-star-glint 4.8s ease-in-out infinite;
+}
+
+/* Distinct crisp tones for light pages vs dark midnight intro */
+.skz-snow-root--ambient .skz-crystal-stroke {
+  stroke: #0ea5e9;
+}
+
+.skz-snow-root--ambient .skz-crystal-core {
+  fill: #14b8a6;
+}
+
+.skz-snow-root--intro .skz-crystal-stroke {
+  stroke: #e0f2fe;
+}
+
+.skz-snow-root--intro .skz-crystal-core {
+  fill: #f8fafc;
+}
+
+.skz-star-fill {
+  fill: #d4af37;
+}
+
+.skz-snow-root--intro .skz-star-fill {
+  fill: #e8d5a3;
+}
+
+@keyframes skz-snow-glide {
+  0% {
+    transform: translate3d(0, -28px, 0);
+    opacity: 0;
+  }
+  12% {
+    opacity: var(--skz-p-opacity, 0.78);
+  }
+  50% {
+    transform: translate3d(var(--skz-p-drift, 22px), 52vh, 0);
+  }
+  88% {
+    opacity: var(--skz-p-opacity, 0.78);
+  }
+  100% {
+    transform: translate3d(calc(var(--skz-p-drift, 22px) * -0.55), 104vh, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes skz-crystal-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes skz-star-glint {
+  0%,
+  100% {
+    transform: scale(0.84) rotate(0deg);
+    opacity: 0.58;
+  }
+  50% {
+    transform: scale(1.16) rotate(24deg);
+    opacity: 1;
+  }
+}
+
+@media (max-width: 640px) {
+  .skz-snow-particle--crystal {
+    transform: scale(0.84);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skz-snow-root {
+    display: none;
+  }
+}

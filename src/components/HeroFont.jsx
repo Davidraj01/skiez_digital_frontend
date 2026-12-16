@@ -21,7 +21,8 @@ const HeroFont = ({
   strokeColor = '#FF0000',
   className = '',
 
-  minFontSize = 24
+  minFontSize = 24,
+  maxFontSize = 64
 }) => {
   const containerRef = useRef(null);
   const titleRef = useRef(null);
@@ -78,7 +79,7 @@ const HeroFont = ({
     const { width: containerW, height: containerH } = containerRef.current.getBoundingClientRect();
 
     let newFontSize = containerW / (chars.length / 2);
-    newFontSize = Math.max(newFontSize, minFontSize);
+    newFontSize = Math.min(Math.max(newFontSize, minFontSize), maxFontSize);
 
     setFontSize(newFontSize);
     setScaleY(1);
@@ -162,8 +163,9 @@ const HeroFont = ({
       <style>{`
         @font-face {
           font-family: '${fontFamily}';
-          src: url('${fontUrl}');
+          src: url('${fontUrl}') format('woff2');
           font-style: normal;
+          font-display: swap;
         }
 
         .flex {
@@ -195,7 +197,7 @@ const HeroFont = ({
         ref={titleRef}
         className={`text-pressure-title ${dynamicClassName}`}
         style={{
-          fontFamily,
+          fontFamily: `'${fontFamily}', 'Roboto', ui-sans-serif, system-ui, sans-serif`,
           textTransform: 'uppercase',
           fontSize: fontSize,
           lineHeight,
@@ -205,7 +207,7 @@ const HeroFont = ({
           textAlign: 'center',
           userSelect: 'none',
           whiteSpace: 'nowrap',
-          fontWeight: 100,
+          fontWeight: 800,
           width: '100%'
         }}
       >

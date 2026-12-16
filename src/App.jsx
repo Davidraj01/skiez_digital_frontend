@@ -1,13 +1,18 @@
 import React, { Suspense } from "react";
-import { BrowserRouter, Route, Routes, Outlet } from "react-router-dom";
+import { BrowserRouter, Route, Routes } from "react-router-dom";
 import Home from "./pages/Home";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
 import CanvasCursor from "./components/Cursor";
 import ScrollTop from "@/components/ui/ScrollTop";
+import {
+  AnimatedOutlet,
+  ScrollProgressBar,
+} from "@/components/ui/PageTransition";
 import { AuthProvider } from "./admin/AuthContext";
 import ProtectedRoute from "./admin/ProtectedRoute";
 import Chatbot from "./components/Chatbot/Chatbot";
+import ChristmasExperience from "./components/christmas/ChristmasExperience";
 
 // ✅ Import Toaster
 import { Toaster } from "react-hot-toast";
@@ -52,12 +57,14 @@ const PageLoader = () => (
 function PublicSite() {
   return (
     <>
+      <ScrollProgressBar />
       <ScrollTop />
       <CanvasCursor />
       <Header />
-      <Outlet />
+      <AnimatedOutlet />
       <Footer />
-      <Chatbot /> 
+      <Chatbot />
+      <ChristmasExperience />
     </>
   );
 }

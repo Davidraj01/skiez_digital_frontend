@@ -55,8 +55,13 @@ export default function MissionSection() {
 
 const Wrapper = styled.section`
   background: #ffffff;
-  padding: 40px 20px 80px;
-  margin-top: -280px;
+  padding: 48px 20px 72px;
+  margin-top: 0;
+
+  @media (max-width: 768px) {
+    margin-top: 0;
+    padding: 36px 16px 56px;
+  }
 `;
 
 const Container = styled.div`
@@ -65,22 +70,18 @@ const Container = styled.div`
 `;
 
 const Title = styled.h2`
-  font-family: "Poppins", sans-serif;
-  font-size: 40px;
-  font-weight: 800;
+  font-family: "Roboto", sans-serif;
+  font-size: clamp(1.75rem, 1.35rem + 1.4vw, 2.75rem);
+  font-weight: 700;
   color: #0f172a;
   margin-bottom: 16px;
-  letter-spacing: -0.5px;
-
-  @media (max-width: 768px) {
-    font-size: 32px;
-  }
+  letter-spacing: -0.02em;
 `;
 
 const Intro = styled.p`
-  font-family: "Inter", sans-serif;
-  color: #475569;
-  font-size: 18px;
+  font-family: "Roboto", sans-serif;
+  color: #0f172a;
+  font-size: clamp(1rem, 0.92rem + 0.35vw, 1.25rem);
   line-height: 1.7;
   max-width: 800px;
   margin-bottom: 36px;
@@ -117,9 +118,9 @@ const Icon = styled.div`
 `;
 
 const Text = styled.p`
-  font-family: "Inter", sans-serif;
-  color: #334155;
-  font-size: 17px;
+  font-family: "Roboto", sans-serif;
+  color: #1e293b;
+  font-size: clamp(0.95rem, 0.88rem + 0.25vw, 1.15rem);
   line-height: 1.8;
   font-weight: 400;
   margin: 0;

@@ -1,0 +1,28 @@
+/* ==========================================================================
+   SKIEZ DIGITAL — React Three Fiber 3D Christmas Canvas Stage
+   ========================================================================== */
+
+.skz-r3f-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1.1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.skz-r3f-stage--ready {
+  opacity: 1;
+}
+
+.skz-r3f-stage canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+@media (max-width: 767px) {
+  .skz-r3f-stage {
+    display: none;
+  }
+}

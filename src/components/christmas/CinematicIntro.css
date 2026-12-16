@@ -1,0 +1,184 @@
+/* ==========================================================================
+   SKIEZ DIGITAL — Silky 5-Second 60fps Cinematic Christmas Intro
+   Zero expensive blur() repaints; pure GPU transforms & hardware gradients
+   ========================================================================== */
+
+.skz-cine-root {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483500;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #05080f;
+  color: #f8fafc;
+  will-change: opacity, transform;
+}
+
+.skz-cine-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: radial-gradient(
+    circle at 46% 24%,
+    rgba(13, 38, 72, 0.9) 0%,
+    rgba(7, 20, 38, 0.96) 54%,
+    #05080f 100%
+  );
+}
+
+.skz-cine-aurora {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 64% 34% at 24% 18%, rgba(56, 189, 248, 0.14), transparent 72%),
+    radial-gradient(ellipse 54% 28% at 76% 20%, rgba(212, 175, 55, 0.16), transparent 74%);
+}
+
+/* Moonlight Orb (pure radial shadow, zero heavy filter blur) */
+.skz-cine-moon {
+  position: absolute;
+  top: clamp(56px, 9vh, 92px);
+  left: clamp(24px, 11vw, 150px);
+  width: clamp(56px, 7.5vw, 90px);
+  height: clamp(56px, 7.5vw, 90px);
+  border-radius: 9999px;
+  z-index: 3;
+  pointer-events: none;
+  background: radial-gradient(circle at 35% 35%, #f8fafc 0%, #e0f2fe 58%, #bae6fd 100%);
+  box-shadow:
+    0 0 42px 8px rgba(248, 250, 252, 0.34),
+    0 0 96px 24px rgba(212, 175, 55, 0.16);
+}
+
+/* Horizon Fog & Snowy Landscape */
+.skz-cine-fog {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 32vh;
+  z-index: 5;
+  pointer-events: none;
+  background: linear-gradient(
+    to top,
+    rgba(5, 8, 15, 0.94) 0%,
+    rgba(7, 20, 38, 0.35) 55%,
+    transparent 100%
+  );
+}
+
+.skz-cine-horizon {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: clamp(100px, 18vh, 175px);
+  z-index: 5;
+  pointer-events: none;
+}
+
+.skz-cine-horizon svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Photorealistic Luxury Pine Christmas Tree (Right stage on desktop) */
+.skz-cine-tree-stage {
+  position: absolute;
+  right: clamp(18px, 3.5vw, 56px);
+  bottom: clamp(10px, 2.5vh, 30px);
+  width: clamp(270px, 30vw, 450px);
+  z-index: 8;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.skz-cine-tree-img {
+  position: relative;
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Minimal Skip Intro HUD Control */
+.skz-cine-hud {
+  position: absolute;
+  top: 20px;
+  right: 22px;
+  z-index: 60;
+  pointer-events: auto;
+}
+
+.skz-cine-root--exiting {
+  pointer-events: none;
+}
+
+.skz-cine-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 38px;
+  padding: 8px 16px;
+  border-radius: 9999px;
+  background: rgba(7, 20, 38, 0.88);
+  border: 1px solid rgba(248, 250, 252, 0.24);
+  color: #f8fafc;
+  font-family: "Roboto", ui-sans-serif, system-ui, sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.skz-cine-btn:hover {
+  background: rgba(157, 29, 43, 0.88);
+  border-color: rgba(232, 213, 163, 0.68);
+}
+
+.skz-cine-btn:focus-visible {
+  outline: 2px solid #e8d5a3;
+  outline-offset: 2px;
+}
+
+@media (max-width: 900px) {
+  .skz-cine-tree-stage {
+    right: 50%;
+    transform: translateX(50%);
+    bottom: 6px;
+    width: 245px;
+    opacity: 0.62 !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .skz-cine-hud {
+    top: 14px;
+    right: 14px;
+  }
+
+  .skz-cine-btn {
+    padding: 7px 13px;
+    font-size: 11.5px;
+  }
+
+  .skz-cine-moon {
+    top: 18px;
+    left: 18px;
+    width: 48px;
+    height: 48px;
+  }
+
+  .skz-cine-tree-stage {
+    width: 215px;
+    bottom: 4px;
+    opacity: 0.56 !important;
+  }
+}

@@ -2,7 +2,7 @@
 .skiez-chat-toggle {
   position: fixed;
   right: 25px;
-  bottom: 105px;
+  bottom: 28px;
   z-index: 2147483000;
   width: 60px;
   height: 60px;
@@ -31,12 +31,12 @@
 .skiez-chat-window {
   position: fixed;
   right: 25px;
-  bottom: 180px;
+  bottom: 102px;
   z-index: 2147483000;
   width: 370px;
   max-width: calc(100vw - 30px);
-  height: min(600px, calc(100vh - 200px));
-  height: min(600px, calc(100dvh - 200px));
+  height: min(600px, calc(100vh - 124px));
+  height: min(600px, calc(100dvh - 124px));
   min-height: 0;
   background: #ffffff;
   border-radius: 18px;
@@ -428,18 +428,18 @@
 @media (max-width: 480px) {
   .skiez-chat-toggle {
     right: 17px;
-    bottom: 100px;
+    bottom: 22px;
     width: 55px;
     height: 55px;
   }
 
   .skiez-chat-window {
     right: 10px;
-    bottom: 165px;
+    bottom: 88px;
     width: calc(100vw - 20px);
     max-width: none;
-    height: calc(100vh - 185px);
-    height: calc(100dvh - 185px);
+    height: calc(100vh - 108px);
+    height: calc(100dvh - 108px);
   }
 }
 

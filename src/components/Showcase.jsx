@@ -122,16 +122,19 @@ const Showcase = () => {
 
   return (
     <section
-      className="relative overflow-hidden bg-slate-950 py-32"
+      className="relative overflow-hidden bg-slate-950 py-16 sm:py-24 md:py-32"
       id="showcase"
     >
       {/* BACKGROUND EFFECTS */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-[500px] bg-teal-600/20 blur-[120px] rounded-full opacity-30 pointer-events-none" />
-      <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20 brightness-100 contrast-150 mix-blend-overlay"></div>
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(rgba(255,255,255,0.06)_1px,transparent_1px)] [background-size:20px_20px] opacity-35"
+      />
 
       <div className="container mx-auto px-4 relative z-10">
         {/* HEADER */}
-        <div className="mb-20 flex flex-col items-center text-center">
+        <div className="mb-12 sm:mb-16 md:mb-20 flex flex-col items-center text-center">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -149,7 +152,7 @@ const Showcase = () => {
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.1 }}
-            className="max-w-3xl text-4xl font-black tracking-tight text-white md:text-6xl lg:text-7xl"
+            className="max-w-3xl text-3xl sm:text-5xl font-black tracking-tight text-white md:text-6xl lg:text-7xl"
           >
             Selected{" "}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-teal-400 via-teal-200 to-white">
@@ -161,7 +164,7 @@ const Showcase = () => {
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.2 }}
-            className="mt-6 max-w-xl text-lg text-slate-400"
+            className="mt-4 sm:mt-6 max-w-xl text-sm sm:text-base md:text-lg text-slate-300"
           >
             Engineering digital dominance with pixel-perfect precision.
             Experience the next generation of web interfaces.
