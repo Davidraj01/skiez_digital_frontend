@@ -215,6 +215,9 @@ export default function Careers() {
               Build products, grow fast, and do your best work with a team that
               ships. Flexible, learning-first, impact-driven.
             </p>
+            <p className="mt-2 text-sm font-medium text-teal-700">
+              Internships available Online &amp; Offline.
+            </p>
           </div>
 
           {/* Tabs */}
