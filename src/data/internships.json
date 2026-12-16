@@ -2,9 +2,7 @@
   {
     "id": 1,
     "title": "UI/UX Design Intern",
-    "location": "Remote / Hybrid",
-    "duration": "2–3 Months",
-    "stipend": "₹3,000 – ₹7,000",
+    "location": "Online / Offline",
     "shortDescription": "Work with the design team to create intuitive, modern, and user-friendly interfaces for web and mobile applications.",
     "fullDescription": "We’re seeking a creative UI/UX Design Intern passionate about crafting exceptional digital experiences. You’ll collaborate with our product and engineering teams to design wireframes, prototypes, and final UIs that are both visually appealing and easy to use.",
     "responsibilities": [
@@ -28,14 +26,12 @@
   },
   {
     "id": 2,
-    "title": "MERN Stack Development Intern",
-    "location": "Remote / On-site",
-    "duration": "3–6 Months",
-    "stipend": "₹5,000 – ₹10,000",
-    "shortDescription": "Learn and build real-world projects using MongoDB, Express.js, React, and Node.js under industry guidance.",
-    "fullDescription": "Join our development team as a MERN Stack Intern and gain hands-on experience in full-stack web development. You’ll work on live projects, understand backend–frontend integration, and learn industry practices for scalable, maintainable code.",
+    "title": "AI MERN Stack Intern",
+    "location": "Online / Offline",
+    "shortDescription": "Build real-world AI-powered web apps using MongoDB, Express.js, React, and Node.js under industry guidance.",
+    "fullDescription": "Join our development team as an AI MERN Stack Intern and gain hands-on experience in full-stack web development with AI integrations. You’ll work on live projects, understand backend–frontend integration, and learn industry practices for scalable, maintainable code.",
     "responsibilities": [
-      "Assist in building dynamic web applications using the MERN stack.",
+      "Assist in building dynamic, AI-powered web applications using the MERN stack.",
       "Collaborate with senior developers to write efficient and clean code.",
       "Work on REST APIs, authentication, and CRUD operations.",
       "Fix bugs and optimize performance in existing applications.",
@@ -50,15 +46,14 @@
     ],
     "bonusPoints": [
       "Experience with Git and GitHub.",
-      "Knowledge of Tailwind CSS or Bootstrap."
+      "Knowledge of Tailwind CSS or Bootstrap.",
+      "Interest in integrating AI/LLM APIs into web applications."
     ]
   },
   {
     "id": 3,
     "title": "Digital Marketing Intern",
-    "location": "Remote / Hybrid",
-    "duration": "2–3 Months",
-    "stipend": "₹3,000 – ₹6,000",
+    "location": "Online / Offline",
     "shortDescription": "Gain hands-on experience in SEO, content marketing, and social media campaigns to boost brand visibility and engagement.",
     "fullDescription": "We are looking for an energetic Digital Marketing Intern to join our marketing team. You’ll assist in planning and executing online marketing campaigns, optimizing website performance, and managing social media content to grow our brand presence.",
     "responsibilities": [
@@ -82,10 +77,8 @@
   },
   {
     "id": 4,
-    "title": "Flutter Development Intern",
-    "location": "Remote / Hybrid",
-    "duration": "3–6 Months",
-    "stipend": "₹5,000 – ₹9,000",
+    "title": "Flutter Mobile App Development Intern",
+    "location": "Online / Offline",
     "shortDescription": "Work on cross-platform mobile apps using Flutter and Dart while learning modern mobile development practices.",
     "fullDescription": "We are offering an internship opportunity for aspiring Flutter developers to build production-level mobile apps. You’ll work alongside mentors to create UI components, connect APIs, and deliver seamless app experiences across Android and iOS.",
     "responsibilities": [
@@ -105,6 +98,56 @@
     "bonusPoints": [
       "Experience with Firebase or local databases.",
       "Understanding of Git and version control basics."
+    ]
+  },
+  {
+    "id": 5,
+    "title": "AI Python Full Stack Intern",
+    "location": "Online / Offline",
+    "shortDescription": "Build end-to-end AI-powered applications using Python, a modern frontend, and REST APIs.",
+    "fullDescription": "Work with our engineering team on full-stack products powered by Python and AI. You’ll build backend services, connect them to modern frontends, and integrate AI models into real applications.",
+    "responsibilities": [
+      "Develop backend services and REST APIs using Python (Django/Flask/FastAPI).",
+      "Build and connect frontend interfaces to Python backends.",
+      "Integrate AI/ML models and APIs into applications.",
+      "Work with databases such as PostgreSQL, MySQL, or MongoDB.",
+      "Participate in code reviews and daily stand-ups."
+    ],
+    "requirements": [
+      "Good knowledge of Python fundamentals.",
+      "Basic understanding of HTML, CSS, and JavaScript.",
+      "Familiarity with REST APIs and databases.",
+      "Strong logical and problem-solving skills.",
+      "Eagerness to learn and work in a team."
+    ],
+    "bonusPoints": [
+      "Experience with Django, Flask, or FastAPI.",
+      "Knowledge of Git and GitHub."
+    ]
+  },
+  {
+    "id": 6,
+    "title": "AI/ML/DS Intern",
+    "location": "Online / Offline",
+    "shortDescription": "Work on machine learning, data science, and AI projects with real-world datasets.",
+    "fullDescription": "We’re looking for curious learners to join our AI team. You’ll clean and analyse data, train and evaluate machine learning models, and help bring AI solutions into production.",
+    "responsibilities": [
+      "Collect, clean, and analyse datasets using Python.",
+      "Build, train, and evaluate machine learning models.",
+      "Create data visualisations and share insights with the team.",
+      "Assist in deploying models as APIs or application features.",
+      "Research new AI/ML techniques and tools."
+    ],
+    "requirements": [
+      "Good knowledge of Python.",
+      "Basic understanding of statistics and machine learning concepts.",
+      "Familiarity with NumPy, Pandas, and Scikit-learn.",
+      "Strong analytical and problem-solving skills.",
+      "Willingness to learn and take ownership."
+    ],
+    "bonusPoints": [
+      "Exposure to TensorFlow or PyTorch.",
+      "Experience with Jupyter notebooks or Kaggle projects."
     ]
   }
 ]
