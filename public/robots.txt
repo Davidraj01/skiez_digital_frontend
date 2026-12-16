@@ -4,3 +4,16 @@ Disallow: /careers
 Disallow: /contact
 
 Sitemap: https://www.skiezdigital.com/sitemap.xml
+
+# Blog posts (blog.skiezdigital.com) - crawlable; also listed in the sitemap above
+# Allow: /professional-digital-marketing-services-for-business-growth-online/
+# Allow: /result-driven-seo-services-for-better-rankings/
+# Allow: /professional-local-seo-services-to-grow-your-business-online/
+# Allow: /social-media-marketing-services-for-business-growth/
+# Allow: /affordable-social-media-management-services-online/
+# Allow: /professional-google-ads-management-services-for-business-growth/
+# Allow: /ppc-services-get-more-leads-and-sales-online/
+# Allow: /lead-generation-services-boost-sales-and-conversions/
+# Allow: /content-marketing-services-drive-more-website-traffic/
+# Allow: /email-marketing-services-build-strong-customer-relationships/
+# Allow: /online-reputation-management-services-build-brand-trust/
