@@ -17,3 +17,9 @@ Sitemap: https://www.skiezdigital.com/sitemap.xml
 # Allow: /content-marketing-services-drive-more-website-traffic/
 # Allow: /email-marketing-services-build-strong-customer-relationships/
 # Allow: /online-reputation-management-services-build-brand-trust/
+# Allow: /website-development-services-build-your-business-online/
+# Allow: /web-design-services-professional-website-solutions/
+# Allow: /ecommerce-website-development-build-your-online-store/
+# Allow: /landing-page-design-services-generate-more-leads/
+# Allow: /website-redesign-services-modernize-your-business-website/
+# Allow: /custom-software-development-tailored-business-solutions/
