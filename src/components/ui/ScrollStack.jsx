@@ -188,7 +188,15 @@
         const triggerStart = cardTop - stackPositionPx - itemStackDistance * i;
         const triggerEnd = cardTop - scaleEndPositionPx;
         const pinStart = triggerStart;
-        const pinEnd = endElementTop - containerHeight / 2;
+        // Release the card once its bottom edge reaches the end marker so the
+        // last card never overlaps the section that follows the stack.
+        const pinEnd = Math.max(
+          pinStart,
+          endElementTop -
+            card.offsetHeight -
+            stackPositionPx -
+            itemStackDistance * i
+        );
 
         const scaleProgress = calculateProgress(
           scrollTop,
